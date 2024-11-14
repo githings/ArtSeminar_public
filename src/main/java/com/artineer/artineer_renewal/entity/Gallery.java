@@ -15,7 +15,7 @@ import java.util.List;
 @Table(name = "gallery")
 @NoArgsConstructor
 @AllArgsConstructor
-public class Gallery {
+public class Gallery extends IntegratedArticle {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long no;
