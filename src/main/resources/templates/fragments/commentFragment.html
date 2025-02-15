@@ -49,7 +49,7 @@ xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
         </div>
 
         <div th:if="${!comment.getComments().isEmpty()}">
-            <div th:replace="~{/fragments/commentFragment :: comment(comments=${comment.getComments()}, isParent=${false})}"></div>
+            <div th:replace="~{fragments/commentFragment :: comment(comments=${comment.getComments()}, isParent=${false})}"></div>
         </div>
     </div>
 

@@ -40,7 +40,7 @@ public class EmailController {
                                   @AuthenticationPrincipal User user) {
 
         log.info("email accessed by {}: [{}] {} at {}",
-                user.getUsername(),
+                user != null ? user.getUsername() : null,
                 request.getMethod(),
                 request.getRequestURI(),
                 request.getRemoteAddr()

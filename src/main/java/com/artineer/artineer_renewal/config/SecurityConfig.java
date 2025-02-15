@@ -71,7 +71,8 @@ public class SecurityConfig {
                                         "/comments/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
                                 .requestMatchers(
                                         "/mypage/**",
-                                        "/greeting/**").authenticated()
+                                        "/greeting/**",
+                                        "/comments/").authenticated()
                                 .requestMatchers(
                                         "/actuator/**").hasRole("ADMIN")
                                 .anyRequest().permitAll()

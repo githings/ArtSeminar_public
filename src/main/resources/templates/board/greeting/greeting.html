@@ -114,7 +114,7 @@
                   and pagination.getTotalPages()!=0
                 }"
                         th:classappend="${page == pagination.number + 1 } ? 'active'" class="page-item">
-                        <a class="page-link"  th:href="@{|?page=${page}|}" th:text="${page}">1</a>
+                        <a class="page-link"  th:href="@{|?page=${page}&qt=${queryType}&q=${query}|}" th:text="${page}">1</a>
                     </li>
 
                     <li th:classappend="${pagination.number + 1 >= pagination.totalPages} ? 'disabled'" class="page-item">

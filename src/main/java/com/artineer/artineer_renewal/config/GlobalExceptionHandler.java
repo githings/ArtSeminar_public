@@ -89,6 +89,16 @@ public class GlobalExceptionHandler {
         return "error/errorPage";
     }
 
+    // Thymeleaf 템플릿 파싱 관련 예외 처리 예시
+    @ExceptionHandler(org.thymeleaf.exceptions.TemplateInputException.class)
+    public String handleTemplateInputException(org.thymeleaf.exceptions.TemplateInputException ex, Model model, HttpServletRequest request) {
+        loggingError(request, ex);
+
+        model.addAttribute("errorCode", 500);
+        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다. : " + ex.getClass());
+        return "error/errorPage";
+    }
+
 
 
 
