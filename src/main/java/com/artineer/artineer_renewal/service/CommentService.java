@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -31,6 +32,7 @@ public class CommentService {
     public boolean createComment(String bbsname, Integer bbsNo, Integer replys, String memo) {
         // user 정보 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication instanceof AnonymousAuthenticationToken) return false;
         String loggedInUsername = authentication.getName();
 
         // 현재 시간 가져오기
@@ -64,6 +66,7 @@ public class CommentService {
     public boolean updateComment(Integer no, String memo) {
         // user 정보 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication instanceof AnonymousAuthenticationToken) return false;
         String loggedInUsername = authentication.getName();
 
         // 현재 시간 가져오기
@@ -96,6 +99,7 @@ public class CommentService {
     public boolean deleteComment(Integer no) {
         // user 정보 가져오기
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication instanceof AnonymousAuthenticationToken) return false;
         String loggedInUsername = authentication.getName();
 
         // User 엔티티 조회
@@ -134,7 +138,6 @@ public class CommentService {
                 commentRepository.save(originComment);
             }
         } else {
-            log.error("co!!! {}", userService.isAdmin(loggedInUsername));
             return false;
         }
 

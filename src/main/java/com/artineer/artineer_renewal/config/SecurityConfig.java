@@ -55,7 +55,7 @@ public class SecurityConfig {
                         auth.requestMatchers("/",
                                         "/static/**", "/static/assets/**",
                                         "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
-                                .requestMatchers("note/**").permitAll()
+                                .requestMatchers("/note/**", "/comments/**").permitAll()
                                 .requestMatchers(
                                         "/notice/new/**", "/notice/edit/**", "/notice/delete/**",
                                         "/minutes/new/**", "/minutes/edit/**", "/minutes/delete/**",
@@ -67,12 +67,10 @@ public class SecurityConfig {
                                         "/note/**",
                                         "/project/**",
                                         "/reference/**",
-                                        "/exam/**",
-                                        "/comments/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
+                                        "/exam/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
                                 .requestMatchers(
                                         "/mypage/**",
-                                        "/greeting/**",
-                                        "/comments/").authenticated()
+                                        "/greeting/**").authenticated()
                                 .requestMatchers(
                                         "/actuator/**").hasRole("ADMIN")
                                 .anyRequest().permitAll()
