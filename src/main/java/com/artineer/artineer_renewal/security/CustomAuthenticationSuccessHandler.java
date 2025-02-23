@@ -51,7 +51,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
 //        response.sendRedirect( prevPage!=null ? prevPage : "/");
 
-        log.info("authentication successful: {} at {}",
+        log.info("Authentication success: {} at {}",
                 ((User) authentication.getPrincipal()).getUsername(),
                 request.getRemoteAddr()
         );

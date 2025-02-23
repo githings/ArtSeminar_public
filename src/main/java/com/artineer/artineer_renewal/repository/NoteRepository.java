@@ -17,5 +17,11 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
     @Query("SELECT n FROM Note n WHERE n.name LIKE %:name%")
     Page<Note> findAllByNameContaining(@Param("name") String name, Pageable pageable);
 
+    @Query("SELECT n FROM Note n WHERE n.title LIKE %:subject%")
+    Page<Note> findAllBySubjectContaining(@Param("subject") String subject, Pageable pageable);
+
+    @Query("SELECT n FROM Note n WHERE n.story LIKE %:memo%")
+    Page<Note> findAllByMemoContaining(@Param("memo") String memo, Pageable pageable);
+
     List<Note> findAllByFile(String fileName);
 }

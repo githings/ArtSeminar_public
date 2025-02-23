@@ -47,7 +47,7 @@ public class NoteController {
 
     @GetMapping("/note")
     public String notes(Model model,
-                          @RequestParam(name = "qt", required = false, defaultValue = "name") String queryType,
+                          @RequestParam(name = "qt", required = false, defaultValue = "subject") String queryType,
                           @RequestParam(name = "q", required = false, defaultValue = "") String query,
                           @RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
                           @RequestParam(name = "size", required = false, defaultValue = "10") Integer pageSize) {
@@ -61,8 +61,12 @@ public class NoteController {
                 Sort.by(Sort.Direction.DESC, "regdate"));
 
 //        Page<IntegratedArticle> pagination = integratedArticleService.findAllArticlesByQuery(Note.class, queryType, query, pageable);
-        Page<Note> pagination = noteRepository.findAllByNameContaining(query, pageable);
-//                Page<Object> pagination = noticeRepository.findAll(pageable);
+        Page<Note> pagination = switch (queryType) {
+            case "name" -> noteRepository.findAllByNameContaining(query, pageable);
+            case "memo" -> noteRepository.findAllByMemoContaining(query, pageable);
+            default -> noteRepository.findAllBySubjectContaining(query, pageable);
+        };
+        //                Page<Object> pagination = noticeRepository.findAll(pageable);
 
         model.addAttribute("user", user);
         model.addAttribute("pageSize", pageSize);

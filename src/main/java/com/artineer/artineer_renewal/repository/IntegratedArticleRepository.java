@@ -58,9 +58,9 @@ public class IntegratedArticleRepository {
             else sql.append(tableName).append(" t");
 
             if (!queryValue.isBlank()) {
-                if (queryType.equals("username"))  {
+                if (queryType.equals("name"))  {
                     sql.append(" JOIN member m ON m.user_id = t.user_id");
-                    sql.append(" WHERE m.user_id LIKE '%").append(queryValue).append("%'");
+                    sql.append(" WHERE m.name LIKE '%").append(queryValue).append("%'");
                 }
                 else {
                     sql.append(" where ").append(queryType).append(" like '%").append(queryValue).append("%' ");
