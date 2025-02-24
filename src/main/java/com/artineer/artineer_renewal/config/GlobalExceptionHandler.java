@@ -67,7 +67,7 @@ public class GlobalExceptionHandler {
         loggingError(request, ex);
 
         model.addAttribute("errorCode", 500);
-        model.addAttribute("errorMessage", "\n작업을 수행하는 도중에 문제가 발생했습니다. : \n" + ex.getMessage());
+        model.addAttribute("errorMessage", "\n작업을 수행하는 도중에 문제가 발생했습니다.");
         return "error/errorPage";
     }
 
@@ -85,7 +85,7 @@ public class GlobalExceptionHandler {
         loggingError(request, ex);
 
         model.addAttribute("errorCode", 500);
-        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다. : " + ex.getClass());
+        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다.");
         return "error/errorPage";
     }
 
@@ -95,7 +95,7 @@ public class GlobalExceptionHandler {
         loggingError(request, ex);
 
         model.addAttribute("errorCode", 500);
-        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다. : " + ex.getClass());
+        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다.");
         return "error/errorPage";
     }
 

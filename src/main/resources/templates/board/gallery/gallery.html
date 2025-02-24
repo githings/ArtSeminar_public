@@ -91,7 +91,8 @@
                 </div>
             </div>
                 <div class="col-md-4 d-flex justify-content-end">
-                    <img th:src="@{'/data/' + ${gallery.file.split(',')[0]}}" style="max-width: 300px; max-height: 200px;">
+                    <img th:if="${gallery.file!=null}" th:src="@{'/data/' + ${(gallery.file.split(',')[0])}}"  loading="lazy" style="max-width: 300px; max-height: 200px;">
+                    <img th:if="${gallery.file==null}" th:src="@{'/data/' + 'no_image.jpg'}"  loading="lazy" style="max-width: 300px; max-height: 200px;">
                 </div>
             </div>
         </div>

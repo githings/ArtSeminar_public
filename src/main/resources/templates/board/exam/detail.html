@@ -68,7 +68,7 @@
                     <div class="pb-3" th:utext="${exam.story}">exam Story</div>
 
                     <div th:each="fileName: ${exam.file}" class="pt-5">
-                        <img class="container" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
+                        <img class="container" th:src="@{'/data/' + ${fileName}}"  loading="lazy" style="max-height: 500px; max-width: 750px;">
                     </div>
                 </div>
             </div>
