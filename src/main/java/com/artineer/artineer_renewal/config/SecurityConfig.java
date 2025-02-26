@@ -57,9 +57,8 @@ public class SecurityConfig {
                                         "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
                                 .requestMatchers("/note/**", "/comments/**").permitAll()
                                 .requestMatchers(
-                                        "/notice/new/**", "/notice/edit/**", "/notice/delete/**",
-                                        "/minutes/new/**", "/minutes/edit/**", "/minutes/delete/**",
-                                        "/admin/**").hasAnyRole("ADMIN", "MANAGER")
+                                        "/mypage/**",
+                                        "/greeting/**").authenticated()
                                 .requestMatchers(
                                         "/notice/**",
                                         "/minutes/**",
@@ -69,8 +68,9 @@ public class SecurityConfig {
                                         "/reference/**",
                                         "/exam/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
                                 .requestMatchers(
-                                        "/mypage/**",
-                                        "/greeting/**").authenticated()
+                                        "/notice/new/**", "/notice/edit/**", "/notice/delete/**",
+                                        "/minutes/new/**", "/minutes/edit/**", "/minutes/delete/**",
+                                        "/admin/**").hasAnyRole("ADMIN", "MANAGER")
                                 .requestMatchers(
                                         "/actuator/**").hasRole("ADMIN")
                                 .anyRequest().permitAll()
