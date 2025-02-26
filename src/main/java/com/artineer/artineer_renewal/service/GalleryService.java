@@ -152,6 +152,7 @@ public class GalleryService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         gallery.setFile(fileNameString);
 
         galleryRepository.save(gallery);

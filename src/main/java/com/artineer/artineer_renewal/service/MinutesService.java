@@ -142,6 +142,7 @@ public class MinutesService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         minutes.setFile(fileNameString);
 
         minutesRepository.save(minutes);

@@ -132,6 +132,7 @@ public class NoteService
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         note.setFile(fileNameString);
 
         noteRepository.save(note);

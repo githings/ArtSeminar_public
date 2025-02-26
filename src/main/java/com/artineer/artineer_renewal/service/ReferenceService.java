@@ -147,6 +147,7 @@ public class ReferenceService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         reference.setFile(fileNameString);
 
         referenceRepository.save(reference);

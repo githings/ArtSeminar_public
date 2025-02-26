@@ -152,6 +152,7 @@ public class NoticeService {
         String fileNameString = String.join(",", fileNames);
 
         // notice 객체에 파일명 저장
+        if (fileNameString.isBlank()) fileNameString = null;
         notice.setFile(fileNameString);
 
         noticeRepository.save(notice);

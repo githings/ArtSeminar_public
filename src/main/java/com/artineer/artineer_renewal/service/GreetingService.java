@@ -152,6 +152,7 @@ public class GreetingService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         greeting.setFile(fileNameString);
 
         greetingRepository.save(greeting);

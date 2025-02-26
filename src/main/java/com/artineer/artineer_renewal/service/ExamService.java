@@ -141,6 +141,7 @@ public class ExamService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         exam.setFile(fileNameString);
 
         examRepository.save(exam);
