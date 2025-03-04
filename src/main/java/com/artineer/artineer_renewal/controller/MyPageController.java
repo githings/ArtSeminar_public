@@ -60,7 +60,7 @@ public class MyPageController {
                 9,
                 Sort.by(Sort.Direction.DESC, "regdate"));
 
-        Page<IntegratedArticle> pagination = integratedArticleService.findAllArticlesByQuery(targetArticle, "name", user.getUsername(), pageable);
+        Page<IntegratedArticle> pagination = integratedArticleService.findAllArticlesByQuery(targetArticle, "user_id", user.getUsername(), pageable);
 
         model.addAttribute("pagination", pagination);
 
