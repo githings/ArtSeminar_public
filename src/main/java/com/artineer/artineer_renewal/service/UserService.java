@@ -65,25 +65,12 @@ public class UserService {
     public ResponseEntity<String> checkSignUpValue(String valueName,
                                                    Map<String, String> payload) {
 
-//        Todo 이하 3종목이 유니크하지 않을 떄 오류 발생(회원가입되버림)
-//        org.hibernate.NonUniqueResultException: Query did not return a unique result: 9 results were returned
         User foundUser = switch (valueName) {
             case "username" -> userRepository.findByUsername(payload.get("value"));
             case "email" -> userRepository.findByEmail(payload.get("value"));
             case "tel" -> userRepository.findByTel(payload.get("value"));
             default -> null;
         };
-
-//        System.out.println("sign-up check: "+ valueName);
-//        System.out.println(payload);
-//        System.out.println(
-//                (foundUser ==
-//                        null ?
-//                        "It is possible to register a new user...\n null" :
-//                        "submitted value is already exist in database...\n" + foundUser.toString()
-//                ) + "\n-------------------------------------------------\n"
-//        );
-
 
         if (foundUser != null) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("invalid");
@@ -94,7 +81,8 @@ public class UserService {
     }
 
 
-
+// todo zip 코드는 카카오api에서 가져오는 건데 주소를 수정하지 않고 제출하면 zipcode 는 빈문자열이 저장될 수 있기에
+//    이를 검사할 플래그 가 필요해 보임
     public boolean updateUser(String logInUsername, UserDto userDto, String clientIp) {
 
         if (!(
@@ -123,21 +111,21 @@ public class UserService {
             if (userDto.getBirth() != null)oldUser.setBirth(formattedBirth);
             if (userDto.getTel()!=null) oldUser.setTel(userDto.getTel());
             if (userDto.getEmail() != null)oldUser.setEmail(userDto.getEmail());
-            if (userDto.getZipcode() != null)oldUser.setZipcode(userDto.getZipcode());
+            if (userDto.getZipcode() != null && !userDto.getZipcode().isBlank())oldUser.setZipcode(userDto.getZipcode());
             if (userDto.getRoadAddress() != null) oldUser.setRoadAddress(userDto.getRoadAddress());
             if (userDto.getDetailAddress() != null) oldUser.setDetailAddress(userDto.getDetailAddress());
             if (userDto.getYear()!=null) oldUser.setYear(userDto.getYear());
-            if (userDto.getRole() != null && !userDto.getRole().isEmpty()) oldUser.setRole(userDto.getRole());
+            if (userDto.getRole() != null && !userDto.getRole().isBlank()) oldUser.setRole(userDto.getRole());
         } else {
-            if (userDto.getPassword()!=null && !userDto.getPassword().isEmpty()) oldUser.setPassword( passwordEncoder.encode(userDto.getPassword()));
-            if (userDto.getName()!=null && !userDto.getName().isEmpty()) oldUser.setName(userDto.getName());
-            if (userDto.getSex()!=null && !userDto.getSex().isEmpty()) oldUser.setSex(userDto.getSex());
-            if (userDto.getBirth()!=null && !userDto.getBirth().isEmpty()) oldUser.setBirth(formattedBirth);
-            if (userDto.getTel()!=null && !userDto.getTel().isEmpty()) oldUser.setTel(userDto.getTel());
-            if (userDto.getEmail()!=null && !userDto.getEmail().isEmpty()) oldUser.setEmail(userDto.getEmail());
-            if (userDto.getZipcode()!=null && !userDto.getZipcode().isEmpty()) oldUser.setZipcode(userDto.getZipcode());
-            if (userDto.getRoadAddress()!=null && !userDto.getRoadAddress().isEmpty()) oldUser.setRoadAddress(userDto.getRoadAddress());
-            if (userDto.getDetailAddress()!=null && !userDto.getDetailAddress().isEmpty()) oldUser.setDetailAddress(userDto.getDetailAddress());
+            if (userDto.getPassword()!=null && !userDto.getPassword().isBlank()) oldUser.setPassword( passwordEncoder.encode(userDto.getPassword()));
+            if (userDto.getName()!=null && !userDto.getName().isBlank()) oldUser.setName(userDto.getName());
+            if (userDto.getSex()!=null && !userDto.getSex().isBlank()) oldUser.setSex(userDto.getSex());
+            if (userDto.getBirth()!=null && !userDto.getBirth().isBlank()) oldUser.setBirth(formattedBirth);
+            if (userDto.getTel()!=null && !userDto.getTel().isBlank()) oldUser.setTel(userDto.getTel());
+            if (userDto.getEmail()!=null && !userDto.getEmail().isBlank()) oldUser.setEmail(userDto.getEmail());
+            if (userDto.getZipcode()!=null && !userDto.getZipcode().isBlank()) oldUser.setZipcode(userDto.getZipcode());
+            if (userDto.getRoadAddress()!=null && !userDto.getRoadAddress().isBlank()) oldUser.setRoadAddress(userDto.getRoadAddress());
+            if (userDto.getDetailAddress()!=null && !userDto.getDetailAddress().isBlank()) oldUser.setDetailAddress(userDto.getDetailAddress());
             if (userDto.getYear()!=null) oldUser.setYear(userDto.getYear());
 //            if (userDto.getRole()!=null && !userDto.getRole().isEmpty() && isAdmin(logInUsername)) oldUser.setRole(userDto.getRole());
         }

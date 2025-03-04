@@ -37,11 +37,6 @@ public class GlobalExceptionHandler {
         return "error/errorPage";
     }
 
-    //NotFoundException.class,
-    // todo 핸들러에 전달은 되었는데 로깅만 되고 페이지 반환은 안 되는
-    // NoResourceFoundException와 Exception은 다른 루트 클래스를 상속한다?
-    // ResponseStatus를 안하면 리스폰스 바디에 html 코드가 안 보이는 이유?
-
     @ExceptionHandler({NoResourceFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNotFoundException(Exception ex, Model model, HttpServletRequest request) {
