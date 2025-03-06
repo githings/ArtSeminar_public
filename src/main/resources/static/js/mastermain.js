@@ -366,7 +366,7 @@ myModals.forEach( (modal, idx) => {
 
         // 버튼 클릭 시 모달 열기
         btn.onclick = function() {
-            modal.style.display = "block";
+            modal.style.display = "flex";
         }
 
         // X 버튼 클릭 시 모달 닫기
