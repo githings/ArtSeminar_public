@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.GalleryRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -35,17 +36,16 @@ public class GalleryService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private GalleryRepository galleryRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private HttpServletRequest request;
     @Autowired
     private FileService fileService;
+    @Autowired
+    private HttpSession httpSession;
 
     //글작성
     public ResponseEntity<String> createGallery(String title, String story, List<MultipartFile> files){
@@ -206,7 +206,15 @@ public class GalleryService {
     // 조회수 증가
     public void increaseHitCount(Long no){
         Gallery gallery = galleryRepository.findById(no).orElseThrow(()->new RuntimeException("Notice not found"));
+
+        String viewKey = "viewed_post_gallery_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
+
         gallery.setHit(gallery.getHit()+1);
+
         galleryRepository.save(gallery);
     }
 

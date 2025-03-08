@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.ExamRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,6 @@ import java.util.List;
 public class ExamService {
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private ExamRepository examRepository;
     @Autowired
@@ -38,6 +38,8 @@ public class ExamService {
     private FileService fileService;
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
 
     // 글 작성
     public ResponseEntity<String> createExam(String title, String story, List<MultipartFile> files) {
@@ -197,6 +199,12 @@ public class ExamService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Exam exam = examRepository.findById(no).orElseThrow(() -> new RuntimeException("Exam not found"));
+
+        String viewKey = "viewed_post_exam_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         exam.setHit(exam.getHit() + 1);
 

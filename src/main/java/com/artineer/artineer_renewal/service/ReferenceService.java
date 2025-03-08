@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.ReferenceRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -30,18 +31,16 @@ public class ReferenceService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private ReferenceRepository referenceRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private FileService fileService;
-
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
 
 
 
@@ -207,6 +206,12 @@ public class ReferenceService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Reference reference = referenceRepository.findById(no).orElseThrow(() -> new RuntimeException("Reference not found"));
+
+        String viewKey = "viewed_post_reference_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         reference.setHit(reference.getHit() + 1);
 

@@ -105,7 +105,8 @@ public class NoteController {
 
     /* 글 세부 내용 조회 */
     @GetMapping("/note/{no}")
-    public String showNoteDetail(@PathVariable("no") Long no, Model model) {
+    public String showNoteDetail(@PathVariable("no") Long no, Model model,
+                                 HttpSession httpSession) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
 
@@ -117,7 +118,7 @@ public class NoteController {
 
 //        System.out.println(note.getNo());
         // 조회수 증가
-        noteService.increaseHitCount(no);
+        noteService.increaseHitCount(no, httpSession);
 
         model.addAttribute("bbsName", "note");
         model.addAttribute("bbsNo", no);

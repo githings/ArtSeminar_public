@@ -6,6 +6,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.NoticeRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -29,18 +30,16 @@ public class NoticeService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private NoticeRepository noticeRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private FileService fileService;
-
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
     
 
 
@@ -213,6 +212,12 @@ public class NoticeService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Notice notice = noticeRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
+
+        String viewKey = "viewed_post_notice_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         notice.setHit(notice.getHit() + 1);
 

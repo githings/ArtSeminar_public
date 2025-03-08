@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.GreetingRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -30,18 +31,16 @@ public class GreetingService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private GreetingRepository greetingRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private FileService fileService;
-
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
 
 
 
@@ -213,6 +212,12 @@ public class GreetingService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Greeting greeting = greetingRepository.findById(no).orElseThrow(() -> new RuntimeException("Greeting not found"));
+
+        String viewKey = "viewed_post_greeting_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         greeting.setHit(greeting.getHit() + 1);
 
