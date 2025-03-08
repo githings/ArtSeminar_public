@@ -82,7 +82,7 @@
                        class="card-title"
                        style="font-size: 25px; text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">제목</a>
 
-                    <p th:text="${gallery.name} + '(' + ${gallery.year} + '기)'" class="card-text mb-0" >작성자</p>
+                    <p th:text="${gallery.getUser().getName()} + '(' + ${gallery.getUser().getYear()} + '기)'" class="card-text mb-0" >작성자</p>
                     <p th:text="${gallery.regdate.contains(' ') ? gallery.regdate.split(' ')[0] : gallery.regdate}" class="card-text mb-0" >날짜</p>
                     <div class="d-flex justify-content">
                         <p>댓글수</p><p th:text="${gallery.comments.size()}" class="card-text"><small class="text-muted" style="padding-right: 10px;">댓글수</small></p>

@@ -68,7 +68,7 @@
                     <div class="pb-3" th:utext="${notice.story}">Notice Story</div>
 
                     <div th:each="fileName: ${notice.file}" class="pt-5">
-                        <img class="container" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
+                        <img th:if="${fileName.endsWith()}" class="container" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
                     </div>
                 </div>
             </div>
