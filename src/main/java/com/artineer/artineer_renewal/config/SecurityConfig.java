@@ -65,7 +65,6 @@ public class SecurityConfig {
                                         "/notice/**",
                                         "/minutes/**",
                                         "/gallery/**",
-                                        "/note/**",
                                         "/project/**",
                                         "/reference/**",
                                         "/exam/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
