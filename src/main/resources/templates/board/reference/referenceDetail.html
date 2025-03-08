@@ -68,7 +68,14 @@
                     <div class="pb-3" th:utext="${reference.story}">Reference Story</div>
 
                     <div th:each="fileName: ${reference.file}" class="pt-5">
-                        <img class="container" th:src="@{'/data/' + ${fileName}}"  loading="lazy" style="max-height: 500px; max-width: 750px;">
+                        <img th:if="${#strings.endsWith(fileName, '.jpg')
+                        or #strings.endsWith(fileName, '.jpeg')
+                        or #strings.endsWith(fileName, '.png')
+                        or #strings.endsWith(fileName, '.gif')
+                        or #strings.endsWith(fileName, '.bmp')
+                        or #strings.endsWith(fileName, '.webp')
+                        or #strings.endsWith(fileName, '.svg')}"
+                             class="container" th:src="@{'/data/' + ${fileName}}" loading="lazy" style="max-height: 500px; max-width: 750px;">
                     </div>
                 </div>
             </div>
