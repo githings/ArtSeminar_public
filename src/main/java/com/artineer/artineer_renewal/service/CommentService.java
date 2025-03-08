@@ -124,7 +124,8 @@ public class CommentService {
             if (repliesSize.isEmpty()) {
                 commentRepository.delete(originComment);
                 // 삭제한 댓글의 부모가 있을 시, 그 부모가 삭제된 댓글이고 자식도 없을 때 부모도 하드딜리트
-                Comment parentCmt = commentRepository.findByNo(Long.valueOf(originComment.getReplys()));
+                Comment parentCmt = null;
+                if (originComment.getReplys()!=null) parentCmt = commentRepository.findByNo(Long.valueOf(originComment.getReplys()));
                 if (parentCmt != null &&
                         parentCmt.getMemo().equals("삭제된 댓글입니다.") &&
                         commentRepository.findAllByReplys(parentCmt.getNo()).isEmpty()
