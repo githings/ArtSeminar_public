@@ -55,10 +55,12 @@ public class SecurityConfig {
                         auth.requestMatchers("/",
                                         "/static/**", "/static/assets/**",
                                         "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
-                                .requestMatchers("/note/**", "/comments/**").permitAll()
                                 .requestMatchers(
-                                        "/mypage/**",
-                                        "/greeting/**").authenticated()
+                                        "/actuator/**").hasRole("ADMIN")
+                                .requestMatchers(
+                                        "/notice/new/**", "/notice/edit/**", "/notice/delete/**",
+                                        "/minutes/new/**", "/minutes/edit/**", "/minutes/delete/**",
+                                        "/admin/**").hasAnyRole("ADMIN", "MANAGER")
                                 .requestMatchers(
                                         "/notice/**",
                                         "/minutes/**",
@@ -68,11 +70,9 @@ public class SecurityConfig {
                                         "/reference/**",
                                         "/exam/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
                                 .requestMatchers(
-                                        "/notice/new/**", "/notice/edit/**", "/notice/delete/**",
-                                        "/minutes/new/**", "/minutes/edit/**", "/minutes/delete/**",
-                                        "/admin/**").hasAnyRole("ADMIN", "MANAGER")
-                                .requestMatchers(
-                                        "/actuator/**").hasRole("ADMIN")
+                                        "/mypage/**",
+                                        "/greeting/**").authenticated()
+                                .requestMatchers("/note/**", "/comments/**").permitAll()
                                 .anyRequest().permitAll()
                 )
                 .formLogin(form -> form
