@@ -102,7 +102,7 @@
             </tbody>
         </table>
 
-        <div class="d-flex justify-content-end">
+        <div class="d-flex justify-content-end" th:if="${#strings.contains('ROLE_ADMIN,ROLE_MANAGER',user.getRole())}">
             <a href="/notice/new" class="text-light btn btn-info">글쓰기</a>
         </div>
         <!-- 페이지네이션 -->
