@@ -65,7 +65,14 @@
                 <div style="min-height: 500px;">
                     <div th:utext="${gallery.story}">Gallery Story</div>
                     <div th:each="fileName: ${gallery.file}" class="pt-5">
-                        <img class="container" th:if="${fileName != 'no_image.jpg'}" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
+                        <img th:if="${#strings.endsWith(fileName, '.jpg')
+                        or #strings.endsWith(fileName, '.jpeg')
+                        or #strings.endsWith(fileName, '.png')
+                        or #strings.endsWith(fileName, '.gif')
+                        or #strings.endsWith(fileName, '.bmp')
+                        or #strings.endsWith(fileName, '.webp')
+                        or #strings.endsWith(fileName, '.svg')}"
+                             class="container" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
                     </div>
                 </div>
             </div>
