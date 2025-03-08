@@ -181,7 +181,7 @@ public class NoteService
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Note note : notes) {
-                    note.setFile("");  // 파일 경로 초기화
+                    note.setFile(null);  // 파일 경로 초기화
                     noteRepository.save(note);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }

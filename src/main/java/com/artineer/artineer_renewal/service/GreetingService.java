@@ -199,7 +199,7 @@ public class GreetingService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Greeting greeting : galleries) {
-                    greeting.setFile("");  // 파일 경로 초기화
+                    greeting.setFile(null);  // 파일 경로 초기화
                     greetingRepository.save(greeting);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }

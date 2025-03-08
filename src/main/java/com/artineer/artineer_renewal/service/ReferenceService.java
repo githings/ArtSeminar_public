@@ -193,7 +193,7 @@ public class ReferenceService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Reference reference : references) {
-                    reference.setFile("");  // 파일 경로 초기화
+                    reference.setFile(null);  // 파일 경로 초기화
                     referenceRepository.save(reference);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
