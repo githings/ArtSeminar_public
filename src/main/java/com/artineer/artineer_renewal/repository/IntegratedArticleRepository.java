@@ -75,11 +75,11 @@ public class IntegratedArticleRepository {
 
             List<String> usernames = resultList.stream()
                     .map(row -> (String) row[1])
-                    .distinct()
+//                    .distinct()
                     .toList();
 
             List<User> users = userRepository.findByUsernameIn(usernames);
-            Map<String, User> userMap = users.stream().collect(Collectors.toMap(User::getUsername, Function.identity()));
+            Map<String, User> userMap = users.stream().collect(Collectors.toMap(user->user.getUsername().trim(), Function.identity()));
 
             List<Integer> bbsIds = resultList.stream()
                     .map(row -> ((Number) row[0]).intValue())
@@ -95,7 +95,7 @@ public class IntegratedArticleRepository {
             for (Object[] row : resultList) {
                 Integer id = ((Number) row[0]).intValue();
 //                User user = userRepository.findByUsername((String) row[1] );
-                User user = userMap.get((String) row[1]);
+                User user = userMap.get(row[1].toString().trim());
                 String name = row[2].toString();
                 String title = row[3].toString();
                 String content = row[4].toString();
