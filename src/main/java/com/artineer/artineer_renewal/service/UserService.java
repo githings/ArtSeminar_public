@@ -112,8 +112,8 @@ public class UserService {
             if (userDto.getTel()!=null) oldUser.setTel(userDto.getTel());
             if (userDto.getEmail() != null)oldUser.setEmail(userDto.getEmail());
             if (userDto.getZipcode() != null && !userDto.getZipcode().isBlank())oldUser.setZipcode(userDto.getZipcode());
-            if (userDto.getRoadAddress() != null) oldUser.setRoadAddress(userDto.getRoadAddress());
-            if (userDto.getDetailAddress() != null) oldUser.setDetailAddress(userDto.getDetailAddress());
+            if (userDto.getRoadAddress() != null) oldUser.setRoadAddress(userDto.getRoadAddress().isBlank() ? null : userDto.getRoadAddress());
+            if (userDto.getDetailAddress() != null) oldUser.setDetailAddress(userDto.getDetailAddress().isBlank() ? null : userDto.getDetailAddress());
             if (userDto.getYear()!=null) oldUser.setYear(userDto.getYear());
             if (userDto.getRole() != null && !userDto.getRole().isBlank()) oldUser.setRole(userDto.getRole());
         } else {
