@@ -12,24 +12,26 @@ import com.artineer.artineer_renewal.service.IntegratedArticleService;
 import com.artineer.artineer_renewal.service.NoteService;
 import com.artineer.artineer_renewal.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class NoteController {
@@ -124,38 +126,71 @@ public class NoteController {
         return "board/note/noteDetail";
     }
 
+    @PostMapping("/note/auth")
+    public ResponseEntity<Resource> checkPassword(@RequestBody Map<String, String> payload,
+                                                  HttpSession session) {
+
+        Note note = noteRepository.findByNo(Long.valueOf(payload.get("no")));
+        ResponseEntity<Resource> res = null;
+
+        if (note == null ) res = ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        else if (note.getPw().equals(payload.get("password"))) {
+            res =  ResponseEntity.status(HttpStatus.OK).body(null);
+
+            session.setAttribute("notePassword", payload.get("password")); // 세션에 비밀번호 저장session
+        }
+        else {
+            res = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+
+        return res;
+    }
+
     /* 글 수정 */
     @GetMapping("/note/edit/{no}")
-    public String showEditNoteForm(@PathVariable Long no, Model model) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String username = authentication.getName();
-        User user = userRepository.findByUsername(username);
+    public String showEditNoteForm(@PathVariable Long no, Model model,
+                                   HttpSession session) {
 
-        Note note = noteRepository.findById(no).orElse(null);
-
-//        pw를 통해 게시판 수정 가능하도록
-//        if(!isAuthorizedUser(username)) throw new AccessDeniedException("수정권한이 없습니다.");
+        Note note = noteRepository.findByNo(no);
+        if (!note.getPw().equals(session.getAttribute("notePassword"))) {
+            model.addAttribute("errorCode", 401);
+            model.addAttribute("errorMessage", "잘못된 접근입니다.");
+            return "error/errorPage";
+        }
 
         model.addAttribute("note", note);
         return "board/note/noteEdit";
     }
 
     @PostMapping("/note/edit")
-    public String updateNote(@RequestParam Long no, @RequestParam String title, @RequestParam String story,@RequestParam("file") List<MultipartFile> file) {
-        noteService.updateNote(no, title, story, file);
+    public String updateNote(@RequestParam Long no,
+                             @RequestParam String title,
+                             @RequestParam String name,
+                             @RequestParam String pw,
+                             @RequestParam String story,
+                             @RequestParam("file") List<MultipartFile> file) {
+        noteService.updateNote(no, title, name, pw, story, file);
         return "redirect:/note/" + no;
     }
 
     /* 글 삭제 */
-    @GetMapping("/note/delete/{no}")
-    public String deleteNote(@PathVariable("no") Long no) {
-        Note note = noteRepository.findById(no).orElse(null);
-// User 정보 확인
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String loggedInUsername = authentication.getName();
-        //이것도 pw에 맞게 작성하면 삭제 가능
+    @PostMapping("/note/delete/{no}")
+    public ResponseEntity<Resource> deleteNote(@PathVariable("no") Long no,
+                                               @RequestBody Map<String, String> payload) {
+        Note note = noteRepository.findByNo(no);
 
-            return "redirect:/note";
+        ResponseEntity<Resource> res = null;
+
+        if (note == null ) res = ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        //이것도 pw에 맞게 작성하면 삭제 가능
+        if (note.getPw().equals(payload.get("password"))) {
+            noteRepository.delete(note);
+            res =  ResponseEntity.status(HttpStatus.OK).body(null);
+        }
+        else {
+            res = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
+            return res;
     }
 
     @GetMapping("/n/delete/{file}")

@@ -109,10 +109,13 @@ public class NoteService
     }
 
     // 글 수정
-    public void updateNote(Long no, String title, String story, List<MultipartFile> files) {
+    public void updateNote(Long no, String title, String name, String pw, String story, List<MultipartFile> files) {
 
         Note note = noteRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
+        if (!note.getPw().equals(pw)) return;
         note.setTitle(title);
+        note.setName(name);
+        note.setPw(pw);
         note.setStory(story);
 
         List<String> fileNames = new ArrayList<>();

@@ -24,4 +24,6 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
     Page<Note> findAllByMemoContaining(@Param("memo") String memo, Pageable pageable);
 
     List<Note> findAllByFile(String fileName);
+
+    Note findByNo(Long no);
 }
