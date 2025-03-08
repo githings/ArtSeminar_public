@@ -75,12 +75,9 @@ public class GreetingService {
             if (fileName!=null) fileNames.add(fileName);
         }
 
-        // 파일이 하나도 없다면 기본 파일 "no_image.jpg" 추가
-        if (fileNames.isEmpty() || fileNames.stream().noneMatch(fileName -> fileName.matches(".*\\.(jpg|jpeg|png)$"))) {
-            fileNames.add("no_image.jpg");
-        }
 
         String fileNameString = String.join(",", fileNames);
+        if (fileNameString.isBlank()) fileNameString = null;
 
         // System.out.println(fileNames);
 
