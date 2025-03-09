@@ -1861,13 +1861,7 @@ footer strong {
 }
 
 
-header{
-  padding-top: env(safe-area-inset-top); /* iOS 노치 영역 반영 */
-}
 
-body{
-  transform: scale(0.9); transform-origin: top;
-}
 
 
 
