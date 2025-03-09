@@ -67,8 +67,9 @@
 
             <div class="row row-cols-2 d-flex justify-content-between">
                 <div class="card row col-12 mb-3 gal-width"
-                     th:each="greeting, iterStat :  ${pagination}">
-                    <div class="d-flex justify-content-between">
+                     th:each="greeting, iterStat :  ${pagination}"
+                     style="height: 206px; padding-right: 0 !important;">
+                    <div class="d-flex justify-content-between" style="height: 100%; padding-right: 0 !important;">
                         <div class="col-md-8">
                             <div class="card-body body-width">
                                 <p th:text="${greeting.getNo()}">번호</p>
@@ -86,9 +87,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4 d-flex justify-content-end">
-                            <img th:if="${greeting.file!=null}" th:src="@{'/data/' + ${(greeting.file.split(',')[0])}}"  loading="lazy" style="max-width: 300px; max-height: 200px;">
-                            <img th:if="${greeting.file==null}" th:src="@{'/data/' + 'no_image.jpg'}"  loading="lazy" style="max-width: 300px; max-height: 200px;">
+                        <div class="col-md-4 d-flex justify-content-end" style="display: flex; justify-content: center">
+                            <img th:if="${greeting.file!=null}" th:src="@{'/data/' + ${(greeting.file.split(',')[0])}}"  loading="lazy"  style="object-fit: cover;width: 100%;height: 100%; border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;">
+                            <img th:if="${greeting.file==null}" th:src="@{'/data/' + 'no_image.jpg'}"  loading="lazy"  style="object-fit: cover;width: 100%;height: 100%; border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;">
                         </div>
                     </div>
                 </div>
