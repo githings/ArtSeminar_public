@@ -91,7 +91,7 @@
                     </div>
                 </div>
             </div>
-                <div class="col-md-4 d-flex justify-content-end" style="display: flex; justify-content: center">
+                <div class="col-md-4 d-flex justify-content-end" style="display: flex; justify-content: center; width: 33.333333%">
                     <img th:if="${gallery.file!=null}" th:src="@{'/data/' + ${(gallery.file.split(',')[0])}}"  loading="lazy"  style="object-fit: cover;width: 100%;height: 100%; border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;">
                     <img th:if="${gallery.file==null}" th:src="@{'/data/' + 'no_image.jpg'}"  loading="lazy"  style="object-fit: cover;width: 100%;height: 100%; border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;">
                 </div>
