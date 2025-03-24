@@ -36,6 +36,10 @@ public class NoticeDto {
     private String name;
     private int year;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id", referencedColumnName = "user_id")
+    private User user;
+
     @Builder
     public NoticeDto(Long no, String title, String story, int hit, String username, String name,int year, String regdate, List<String> file, List<Comment> comments) {
         this.no = no;

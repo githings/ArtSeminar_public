@@ -20,7 +20,7 @@
             <maxHistory>365</maxHistory> <!-- 최대 30일 간의 로그 보관 -->
         </rollingPolicy>
 
-        <!-- 로그 포맷 설정 -->녀
+        <!-- 로그 포맷 설정 -->
         <encoder>
             <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
         </encoder>

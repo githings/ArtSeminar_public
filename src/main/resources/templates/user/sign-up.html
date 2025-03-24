@@ -102,7 +102,6 @@
             <label for="birthday">생년월일(8자리)</label>
             <div class="error-msg"></div>
           </div>
-          <!-- Todo 블러되면 하이픈 넣는 작업-->
           <div id="telBox" class="inputBox">
             <input id="contactNumber" type="text" name="tel">
             <label for="contactNumber">휴대전화 번호</label>
@@ -124,13 +123,12 @@
           </div>
 
           <div id="yearBox" class="inputBox">
-<!--            TODO 페이지 렌더링 모델?에 현재 가입 가능 기수 최대 값을 max 에 넣기-->
             <input id="cohort" type="number" name="year" min="1" th:max="${T(java.time.LocalDate).now().getYear() - 2017 + 1}">
             <label for="cohort">가입 기수</label>
             <div class="error-msg"></div>
           </div>
 
-          <input id="zipcode" type="hidden" name="zipcode" value="">
+          <input id="zipcode" type="hidden" name="zipcode">
           <div id="roadAddressBox" class="inputBox">
             <div>
               <input id="roadAddress" type="text" name="roadAddress" tabindex="-1" readonly>

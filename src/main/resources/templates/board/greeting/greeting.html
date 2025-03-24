@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -45,13 +45,13 @@
 <div class="container text-center" style="margin-top: 150px;">
     <h5 class="text-muted pb-1" style="opacity: 0.5;">Greeting</h5>
     <h2 class="fw-bold pb-4" style="color: #47b2e4;">가입 인사</h2>
-    <div class="container-fluid" style="max-width: 1100px;">
+    <div class="container-fluid">
         <form class="d-flex justify-content-end">
             <div class="pe-3">
                 <select id="queryType" name="qt" class="form-select">
                     <option value="subject">제목</option>
                     <option value="story">내용</option>
-                    <option value="user_id">작성자</option>
+                    <option value="name">작성자</option>
                 </select>
             </div>
             <input id="search" class="form-control me-2" name="q" type="search" placeholder="제목을 검색하세요." aria-label="Search" th:value="${query}" style="max-width: 200px;min-width: 100px;">
@@ -67,8 +67,9 @@
 
             <div class="row row-cols-2 d-flex justify-content-between">
                 <div class="card row col-12 mb-3 gal-width"
-                     th:each="greeting, iterStat :  ${pagination}">
-                    <div class="d-flex justify-content-between">
+                     th:each="greeting, iterStat :  ${pagination}"
+                     style="height: 206px; padding-right: 0 !important;">
+                    <div class="d-flex justify-content-between" style="height: 100%; padding-right: 0 !important;">
                         <div class="col-md-8">
                             <div class="card-body body-width">
                                 <p th:text="${greeting.getNo()}">번호</p>
@@ -78,7 +79,7 @@
                                    class="card-title"
                                    style="font-size: 25px; text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">제목</a>
 
-                                <p th:text="${greeting.name} + '(' + ${greeting.year} + '기)'" class="card-text mb-0" >작성자</p>
+                                <p th:text="${greeting.getUser().getName()} + '(' + ${greeting.getUser().getYear()} + '기)'" class="card-text mb-0" >작성자</p>
                                 <p th:text="${greeting.regdate.contains(' ') ? greeting.regdate.split(' ')[0] : greeting.regdate}" class="card-text mb-0" >날짜</p>
                                 <div class="d-flex justify-content">
                                     <p>댓글수</p><p th:text="${greeting.comments.size()}" class="card-text"><small class="text-muted" style="padding-right: 10px;">댓글수</small></p>
@@ -86,8 +87,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4 d-flex justify-content-end">
-                            <img th:src="@{'/data/' + ${greeting.file.split(',')[0]}}" style="max-width: 300px; max-height: 200px;">
+                        <div class="col-md-4 d-flex justify-content-end" style="display: flex; justify-content: center; width: 33.333333%">
+                            <img th:if="${greeting.file!=null}" th:src="@{'/data/' + ${(greeting.file.split(',')[0])}}"  loading="lazy"  style="object-fit: cover;width: 100%;height: 100%; border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;">
+                            <img th:if="${greeting.file==null}" th:src="@{'/data/' + 'no_image.jpg'}"  loading="lazy"  style="object-fit: cover;width: 100%;height: 100%; border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;">
                         </div>
                     </div>
                 </div>
@@ -114,7 +116,7 @@
                   and pagination.getTotalPages()!=0
                 }"
                         th:classappend="${page == pagination.number + 1 } ? 'active'" class="page-item">
-                        <a class="page-link"  th:href="@{|?page=${page}|}" th:text="${page}">1</a>
+                        <a class="page-link"  th:href="@{|?page=${page}&qt=${queryType}&q=${query}|}" th:text="${page}">1</a>
                     </li>
 
                     <li th:classappend="${pagination.number + 1 >= pagination.totalPages} ? 'disabled'" class="page-item">

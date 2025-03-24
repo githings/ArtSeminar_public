@@ -21,7 +21,10 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
-
+        log.info("Authentication success: {} at {}",
+                ((User) authentication.getPrincipal()).getUsername(),
+                request.getRemoteAddr()
+        );
 
         // 세션에서 저장된 SavedRequest 가져오기
         SavedRequest savedRequest = (SavedRequest) request.getSession().getAttribute("SPRING_SECURITY_SAVED_REQUEST");
@@ -50,10 +53,5 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         }
 
 //        response.sendRedirect( prevPage!=null ? prevPage : "/");
-
-        log.info("authentication successful: {} at {}",
-                ((User) authentication.getPrincipal()).getUsername(),
-                request.getRemoteAddr()
-        );
     }
 }

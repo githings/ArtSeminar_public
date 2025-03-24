@@ -60,7 +60,7 @@ public class adminController {
                                   @AuthenticationPrincipal User user) {
 
         log.info("admin Request by {}: [{}] {} at {}",
-                user.getUsername(),
+                user != null ? user.getUsername() : null,
                 request.getMethod(),
                 request.getRequestURI(),
                 request.getRemoteAddr()
@@ -120,8 +120,6 @@ public class adminController {
                             @RequestParam(name = "page", required = false, defaultValue = "1") Integer page,
                             @RequestParam(name = "size", required = false, defaultValue = "10") Integer pageSize,
                             @ModelAttribute CalendarEventDTO calendarEventDTO) {
-
-        System.out.println(calendarEventDTO.toString());
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();

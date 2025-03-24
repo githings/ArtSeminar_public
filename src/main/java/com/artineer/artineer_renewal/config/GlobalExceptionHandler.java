@@ -37,11 +37,6 @@ public class GlobalExceptionHandler {
         return "error/errorPage";
     }
 
-    //NotFoundException.class,
-    // todo 핸들러에 전달은 되었는데 로깅만 되고 페이지 반환은 안 되는
-    // NoResourceFoundException와 Exception은 다른 루트 클래스를 상속한다?
-    // ResponseStatus를 안하면 리스폰스 바디에 html 코드가 안 보이는 이유?
-
     @ExceptionHandler({NoResourceFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNotFoundException(Exception ex, Model model, HttpServletRequest request) {
@@ -67,7 +62,7 @@ public class GlobalExceptionHandler {
         loggingError(request, ex);
 
         model.addAttribute("errorCode", 500);
-        model.addAttribute("errorMessage", "\n작업을 수행하는 도중에 문제가 발생했습니다. : \n" + ex.getMessage());
+        model.addAttribute("errorMessage", "\n작업을 수행하는 도중에 문제가 발생했습니다.");
         return "error/errorPage";
     }
 
@@ -85,7 +80,17 @@ public class GlobalExceptionHandler {
         loggingError(request, ex);
 
         model.addAttribute("errorCode", 500);
-        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다. : " + ex.getClass());
+        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다.");
+        return "error/errorPage";
+    }
+
+    // Thymeleaf 템플릿 파싱 관련 예외 처리 예시
+    @ExceptionHandler(org.thymeleaf.exceptions.TemplateInputException.class)
+    public String handleTemplateInputException(org.thymeleaf.exceptions.TemplateInputException ex, Model model, HttpServletRequest request) {
+        loggingError(request, ex);
+
+        model.addAttribute("errorCode", 500);
+        model.addAttribute("errorMessage", "알 수 없는 문제가 발생했습니다.");
         return "error/errorPage";
     }
 

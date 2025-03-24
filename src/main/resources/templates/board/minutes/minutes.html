@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -51,7 +51,7 @@
                 <select id="queryType" name="qt" class="form-select">
                     <option value="subject">제목</option>
                     <option value="story">내용</option>
-                    <option value="user_id">작성자</option>
+                    <option value="name">작성자</option>
                 </select>
             </div>
             <input id="search" class="form-control me-2" name="q" type="search" placeholder="제목을 검색하세요." aria-label="Search" th:value="${query}" style="max-width: 200px;min-width: 100px;">
@@ -90,7 +90,7 @@
                 </div>
                 </td>
                 <!--  등록된 유저의 이름값을 가져오는것이기 때문에 데이터베이스에 해당하는 유저가 없다면 오류 발생함 -->
-                <td th:text="${minutes.getUser().name} + '(' + ${minutes.year} + '기)'" style="width: 120px;">작성자</td>
+                <td th:text="${minutes.getUser().name} + '(' + ${minutes.getUser().getYear()} + '기)'" style="width: 120px;">작성자</td>
                 <td><a th:text="${minutes.regdate.contains(' ') ? minutes.regdate.split(' ')[0] : minutes.regdate}" style="width: 120px;">날짜</a></td>
                 <td><a th:text="${minutes.hit}" style="width: 80px;">조회수</a></td>
             </tr>

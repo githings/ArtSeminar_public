@@ -51,8 +51,6 @@ public class AdminService {
     public ResponseEntity<String> checkUserValue(String valueName,
                                                  Map<String, String> payload) {
 
-//        Todo 이하 2종목이 유니크하지 않을 떄 오류 발생(오류발생)
-//        org.hibernate.NonUniqueResultException: Query did not return a unique result: 9 results were returned
         User foundUser = switch (valueName) {
 //            아이디는 고정값임.
 //            case "username" -> userRepository.findByUsername(payload.get("value"));
@@ -196,7 +194,6 @@ public class AdminService {
             if (calendarEventDTO.getEndDate()!=null) calendarEvent.setEndDate(calendarEventDTO.getEndDate());
             if (calendarEventDTO.getEndTime()!=null ) calendarEvent.setEndTime(calendarEventDTO.getEndTime());
             if (calendarEventDTO.getIsAllDay()!=null ) calendarEvent.setIsAllDay(calendarEventDTO.getIsAllDay());
-            // todo utc 기준
             calendarEvent.setUpdatedAt(Instant.now());
         } else {
             calendarEvent = new CalendarEvent();

@@ -6,6 +6,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.NoticeRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -29,18 +30,16 @@ public class NoticeService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private NoticeRepository noticeRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private FileService fileService;
-
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
     
 
 
@@ -152,6 +151,7 @@ public class NoticeService {
         String fileNameString = String.join(",", fileNames);
 
         // notice 객체에 파일명 저장
+        if (fileNameString.isBlank()) fileNameString = null;
         notice.setFile(fileNameString);
 
         noticeRepository.save(notice);
@@ -198,7 +198,7 @@ public class NoticeService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Notice notice : notices) {
-                    notice.setFile("");  // 파일 경로 초기화
+                    notice.setFile(null);  // 파일 경로 초기화
                     noticeRepository.save(notice);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
@@ -212,6 +212,12 @@ public class NoticeService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Notice notice = noticeRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
+
+        String viewKey = "viewed_post_notice_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         notice.setHit(notice.getHit() + 1);
 

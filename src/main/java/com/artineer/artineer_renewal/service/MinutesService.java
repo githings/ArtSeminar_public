@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.MinutesRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -38,6 +39,8 @@ public class MinutesService {
     private FileService fileService;
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
 
     // 글 작성
     public ResponseEntity<String> createMinutes(String title, String story, List<MultipartFile> files) {
@@ -142,6 +145,7 @@ public class MinutesService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         minutes.setFile(fileNameString);
 
         minutesRepository.save(minutes);
@@ -186,7 +190,7 @@ public class MinutesService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Minutes minute : minutes) {
-                    minute.setFile("");  // 파일 경로 초기화
+                    minute.setFile(null);  // 파일 경로 초기화
                     minutesRepository.save(minute);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
@@ -197,6 +201,12 @@ public class MinutesService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Minutes minutes = minutesRepository.findById(no).orElseThrow(() -> new RuntimeException("Minutes not found"));
+
+        String viewKey = "viewed_post_minutes_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         minutes.setHit(minutes.getHit() + 1);
 

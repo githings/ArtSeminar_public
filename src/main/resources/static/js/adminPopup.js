@@ -349,3 +349,8 @@ editButtons.forEach(v => v.addEventListener("click", (e) => {
 //     });
 //     roleInput.value = eachUser.role
 }))
+
+newButton = document.querySelector('#new')
+newButton.addEventListener("click", () => {
+    form.querySelectorAll("input").forEach(v => v.value = null);
+})

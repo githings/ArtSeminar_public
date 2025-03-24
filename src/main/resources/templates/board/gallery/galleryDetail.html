@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/springsecurity5">
 <head>
     <meta charset="UTF-8">
@@ -65,7 +65,14 @@
                 <div style="min-height: 500px;">
                     <div th:utext="${gallery.story}">Gallery Story</div>
                     <div th:each="fileName: ${gallery.file}" class="pt-5">
-                        <img class="container" th:if="${fileName != 'no_image.jpg'}" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
+                        <img th:if="${#strings.endsWith(fileName, '.jpg')
+                        or #strings.endsWith(fileName, '.jpeg')
+                        or #strings.endsWith(fileName, '.png')
+                        or #strings.endsWith(fileName, '.gif')
+                        or #strings.endsWith(fileName, '.bmp')
+                        or #strings.endsWith(fileName, '.webp')
+                        or #strings.endsWith(fileName, '.svg')}"
+                             class="container" th:src="@{'/data/' + ${fileName}}" style="max-height: 500px; max-width: 750px;">
                     </div>
                 </div>
             </div>
@@ -89,21 +96,21 @@
 
         <div class="d-flex align-items-center">
         <h2 class="pt-3 pe-3">댓글</h2>
-        <form id="new_comment">
+        <form class="new_comment">
             <input type="hidden" name="bbsName" th:value="${bbsName}" />
             <input type="hidden" name="bbsNo" th:value="${bbsNo}" />
             <input type="hidden" name="username" th:value="${user!=null ? user.getUsername() : '익명'}" />
             <input type="hidden" name="replys" th:value="${null}" />
             <div class="d-flex align-items-center">
-            <input class="form-control" type="text" name="memo" placeholder="댓글을 입력하세요." style="width: 350px" required />
-            <button type="submit" class="btn _btn" style="width: 80px;">등록</button>
+            <input class="form-control" type="text" name="memo" placeholder="댓글을 입력하세요." style="width: 350px" autocomplete="off" required />
+            <button type="submit" class="btn _btn createCmt_btn" style="width: 80px;">등록</button>
             </div>
         </form>
         </div>
 
         <h2>댓글 목록</h2>
         <!--        <div th:each="comment : ${gallery.comments}">-->
-        <div th:replace="~{fragments/commentFragment :: comment(comments=${gallery.comments})}"></div>
+        <div th:replace="~{fragments/commentFragment :: comment(comments=${gallery.comments}, isParent=${true})}"></div>
         <!--        </div>-->
 
 
@@ -116,7 +123,7 @@
 <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
 <!-- Preloader -->
-<div id="preloader"></div>
+<!--<div id="preloader"></div>-->
 
 <!-- Vendor JS Files -->
 <!--<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>-->

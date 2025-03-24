@@ -18,10 +18,7 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -32,6 +29,7 @@ public class IntegratedArticleRepository {
     private final CommentRepository commentRepository;
     @PersistenceContext
     private EntityManager entityManager;
+    private static final List<String> blackList = Arrays.asList("'", "\"", ";", "--", "/*", "*/");
 
     public IntegratedArticleRepository(UserRepository userRepository, CommentRepository commentRepository) {
         this.userRepository = userRepository;
@@ -44,6 +42,7 @@ public class IntegratedArticleRepository {
     // todo 각 게시판 테이블에 네임 속성이 있기는 한데, 나중에 완전히 제거할 예정이니 별도의 쿼리를 만들던지
     // note 테이블은 테이블 컬럼순서가 달라 작동 안됨
     public Page<IntegratedArticle> getIntegratedArticles(List<Class<?>> classList, String queryType, String queryValue, Pageable pageable) {
+        if (!isInWhiteList(queryType)) return null;
         StringBuilder sql = new StringBuilder();
         List<IntegratedArticle> integratedList = new ArrayList<>();
 
@@ -58,12 +57,12 @@ public class IntegratedArticleRepository {
             else sql.append(tableName).append(" t");
 
             if (!queryValue.isBlank()) {
-                if (queryType.equals("username"))  {
+                if (queryType.equals("name"))  {
                     sql.append(" JOIN member m ON m.user_id = t.user_id");
-                    sql.append(" WHERE m.user_id LIKE '%").append(queryValue).append("%'");
+                    sql.append(" WHERE m.name LIKE :queryValue");
                 }
                 else {
-                    sql.append(" where ").append(queryType).append(" like '%").append(queryValue).append("%' ");
+                    sql.append(" where ").append(queryType).append(" like :queryValue");
                 }
             }
 
@@ -71,15 +70,16 @@ public class IntegratedArticleRepository {
 
             // 쿼리문을 만든다. 반환은 Object 배열로 한다.
             Query query = entityManager.createNativeQuery(sql.toString(), Object.class);
+            if (!queryValue.isBlank()) query.setParameter("queryValue", "%" + queryValue + "%");
             List<Object[]> resultList = query.getResultList();
 
             List<String> usernames = resultList.stream()
                     .map(row -> (String) row[1])
-                    .distinct()
+//                    .distinct()
                     .toList();
 
             List<User> users = userRepository.findByUsernameIn(usernames);
-            Map<String, User> userMap = users.stream().collect(Collectors.toMap(User::getUsername, Function.identity()));
+            Map<String, User> userMap = users.stream().collect(Collectors.toMap(user->user.getUsername().trim(), Function.identity()));
 
             List<Integer> bbsIds = resultList.stream()
                     .map(row -> ((Number) row[0]).intValue())
@@ -95,7 +95,7 @@ public class IntegratedArticleRepository {
             for (Object[] row : resultList) {
                 Integer id = ((Number) row[0]).intValue();
 //                User user = userRepository.findByUsername((String) row[1] );
-                User user = userMap.get((String) row[1]);
+                User user = userMap.get(row[1].toString().trim());
                 String name = row[2].toString();
                 String title = row[3].toString();
                 String content = row[4].toString();
@@ -204,5 +204,22 @@ public class IntegratedArticleRepository {
 //
 //        return entityManager.createQuery(countQuery).getSingleResult();
 //    }
+
+
+    /**
+     * 유저가 자유롭게 입력하는 변수 값이 아닌 내부 로직상에서 정해진
+     * 변수 값을 검사하는 로직이다.
+     * target 문자열이 SQL Injection 의 blackList 에 있는지 검사한다.
+     * @param target 검사하려는 문자열
+     */
+    private boolean isInWhiteList(String target) {
+        if (target == null) return false;
+
+        for (String black : blackList) {
+            if (target.contains(black)) return false;
+        }
+
+        return true;
+    }
 
 }

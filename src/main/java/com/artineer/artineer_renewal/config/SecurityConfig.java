@@ -55,7 +55,8 @@ public class SecurityConfig {
                         auth.requestMatchers("/",
                                         "/static/**", "/static/assets/**",
                                         "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
-                                .requestMatchers("note/**").permitAll()
+                                .requestMatchers(
+                                        "/actuator/**").hasRole("ADMIN")
                                 .requestMatchers(
                                         "/notice/new/**", "/notice/edit/**", "/notice/delete/**",
                                         "/minutes/new/**", "/minutes/edit/**", "/minutes/delete/**",
@@ -64,16 +65,13 @@ public class SecurityConfig {
                                         "/notice/**",
                                         "/minutes/**",
                                         "/gallery/**",
-                                        "/note/**",
                                         "/project/**",
                                         "/reference/**",
-                                        "/exam/**",
-                                        "/comments/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
+                                        "/exam/**").hasAnyRole("ADMIN", "MANAGER", "REGULAR")
                                 .requestMatchers(
                                         "/mypage/**",
                                         "/greeting/**").authenticated()
-                                .requestMatchers(
-                                        "/actuator/**").hasRole("ADMIN")
+                                .requestMatchers("/note/**", "/comments/**").permitAll()
                                 .anyRequest().permitAll()
                 )
                 .formLogin(form -> form

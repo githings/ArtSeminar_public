@@ -9,6 +9,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.NoteRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -109,10 +110,13 @@ public class NoteService
     }
 
     // 글 수정
-    public void updateNote(Long no, String title, String story, List<MultipartFile> files) {
+    public void updateNote(Long no, String title, String name, String pw, String story, List<MultipartFile> files) {
 
         Note note = noteRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
+        if (!note.getPw().equals(pw)) return;
         note.setTitle(title);
+        note.setName(name);
+        note.setPw(pw);
         note.setStory(story);
 
         List<String> fileNames = new ArrayList<>();
@@ -132,6 +136,7 @@ public class NoteService
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         note.setFile(fileNameString);
 
         noteRepository.save(note);
@@ -177,7 +182,7 @@ public class NoteService
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Note note : notes) {
-                    note.setFile("");  // 파일 경로 초기화
+                    note.setFile(null);  // 파일 경로 초기화
                     noteRepository.save(note);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
@@ -189,8 +194,14 @@ public class NoteService
 
 
     // 조회수 증가
-    public void increaseHitCount(Long no) {
+    public void increaseHitCount(Long no, HttpSession httpSession) {
         Note note = noteRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
+
+        String viewKey = "viewed_post_note_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         note.setHit(note.getHit() + 1);
 

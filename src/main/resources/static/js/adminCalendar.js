@@ -339,3 +339,9 @@ editButtons.forEach(v => v.addEventListener("click", (e) => {
     startDateInput.value = eachUser.startDate
     endDateInput.value = eachUser.endDate
 }))
+
+
+newButton = document.querySelector('#new')
+newButton.addEventListener("click", () => {
+    form.querySelectorAll("input").forEach(v => v.value = null);
+})

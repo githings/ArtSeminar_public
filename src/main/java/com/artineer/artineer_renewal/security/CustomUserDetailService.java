@@ -25,9 +25,8 @@ public class CustomUserDetailService implements UserDetailsService{
         User user = userRepository.findByUsername(username);
 
         if (user == null) {
-            throw new UsernameNotFoundException(username + "Not exist");
+            throw new UsernameNotFoundException(username + " Not exist");
         }
-
 
         return user;
     }

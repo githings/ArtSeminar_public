@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.ExamRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,6 @@ import java.util.List;
 public class ExamService {
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private ExamRepository examRepository;
     @Autowired
@@ -38,6 +38,8 @@ public class ExamService {
     private FileService fileService;
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
 
     // 글 작성
     public ResponseEntity<String> createExam(String title, String story, List<MultipartFile> files) {
@@ -141,6 +143,7 @@ public class ExamService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         exam.setFile(fileNameString);
 
         examRepository.save(exam);
@@ -185,7 +188,7 @@ public class ExamService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Exam exam : exams) {
-                    exam.setFile("");  // 파일 경로 초기화
+                    exam.setFile(null);  // 파일 경로 초기화
                     examRepository.save(exam);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
@@ -196,6 +199,12 @@ public class ExamService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Exam exam = examRepository.findById(no).orElseThrow(() -> new RuntimeException("Exam not found"));
+
+        String viewKey = "viewed_post_exam_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         exam.setHit(exam.getHit() + 1);
 

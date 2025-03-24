@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.GreetingRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -30,18 +31,16 @@ public class GreetingService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private GreetingRepository greetingRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private FileService fileService;
-
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private HttpSession httpSession;
 
 
 
@@ -75,12 +74,9 @@ public class GreetingService {
             if (fileName!=null) fileNames.add(fileName);
         }
 
-        // 파일이 하나도 없다면 기본 파일 "no_image.jpg" 추가
-        if (fileNames.isEmpty() || fileNames.stream().noneMatch(fileName -> fileName.matches(".*\\.(jpg|jpeg|png)$"))) {
-            fileNames.add("no_image.jpg");
-        }
 
         String fileNameString = String.join(",", fileNames);
+        if (fileNameString.isBlank()) fileNameString = null;
 
         // System.out.println(fileNames);
 
@@ -152,6 +148,7 @@ public class GreetingService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         greeting.setFile(fileNameString);
 
         greetingRepository.save(greeting);
@@ -201,7 +198,7 @@ public class GreetingService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Greeting greeting : galleries) {
-                    greeting.setFile("");  // 파일 경로 초기화
+                    greeting.setFile(null);  // 파일 경로 초기화
                     greetingRepository.save(greeting);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
@@ -215,6 +212,12 @@ public class GreetingService {
     // 조회수 증가
     public void increaseHitCount(Long no) {
         Greeting greeting = greetingRepository.findById(no).orElseThrow(() -> new RuntimeException("Greeting not found"));
+
+        String viewKey = "viewed_post_greeting_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
 
         greeting.setHit(greeting.getHit() + 1);
 

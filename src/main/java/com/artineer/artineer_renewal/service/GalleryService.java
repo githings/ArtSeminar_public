@@ -7,6 +7,7 @@ import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.GalleryRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -35,17 +36,16 @@ public class GalleryService {
 
     @Value("${file.dir}")
     private String fileDir;
-
     @Autowired
     private GalleryRepository galleryRepository;
-
     @Autowired
     private UserRepository userRepository;
-
     @Autowired
     private HttpServletRequest request;
     @Autowired
     private FileService fileService;
+    @Autowired
+    private HttpSession httpSession;
 
     //글작성
     public ResponseEntity<String> createGallery(String title, String story, List<MultipartFile> files){
@@ -79,12 +79,8 @@ public class GalleryService {
             if (fileName!=null) fileNames.add(fileName);
         }
 
-        // 파일이 하나도 없다면 기본 파일 "no_image.jpg" 추가
-        if (fileNames.isEmpty() || fileNames.stream().noneMatch(fileName -> fileName.matches(".*\\.(jpg|jpeg|png)$"))) {
-            fileNames.add("no_image.jpg");
-        }
-
         String fileNameString = String.join(",", fileNames);
+        if (fileNameString.isBlank()) fileNameString = null;
 
         Gallery gallery = new Gallery();
 
@@ -152,6 +148,7 @@ public class GalleryService {
 
         String fileNameString = String.join(",", fileNames);
 
+        if (fileNameString.isBlank()) fileNameString = null;
         gallery.setFile(fileNameString);
 
         galleryRepository.save(gallery);
@@ -196,7 +193,7 @@ public class GalleryService {
                 System.out.println("데이터베이스에서 해당 file을 찾을 수 없습니다: " + fileName);
             } else {
                 for (Gallery gallery : galleries) {
-                    gallery.setFile("");  // 파일 경로 초기화
+                    gallery.setFile(null);  // 파일 경로 초기화
                     galleryRepository.save(gallery);  // 변경사항 저장
                     System.out.println("데이터베이스에서 file 필드 삭제 완료: " + fileName);
                 }
@@ -209,7 +206,15 @@ public class GalleryService {
     // 조회수 증가
     public void increaseHitCount(Long no){
         Gallery gallery = galleryRepository.findById(no).orElseThrow(()->new RuntimeException("Notice not found"));
+
+        String viewKey = "viewed_post_gallery_" + no;
+        if (httpSession.getAttribute(viewKey) != null) return;
+        else {
+            httpSession.setAttribute(viewKey, true);
+        }
+
         gallery.setHit(gallery.getHit()+1);
+
         galleryRepository.save(gallery);
     }
 

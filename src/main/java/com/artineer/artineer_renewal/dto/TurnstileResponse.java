@@ -22,8 +22,6 @@ public class TurnstileResponse {
     @JsonProperty("hostname")
     private String hostname;
 
-
-    // todo 이거 왜 자동생성 안됨
     public boolean getSuccess(){
         return success;
     }

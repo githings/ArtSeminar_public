@@ -40,7 +40,7 @@ public class EmailController {
                                   @AuthenticationPrincipal User user) {
 
         log.info("email accessed by {}: [{}] {} at {}",
-                user.getUsername(),
+                user != null ? user.getUsername() : null,
                 request.getMethod(),
                 request.getRequestURI(),
                 request.getRemoteAddr()
@@ -85,7 +85,7 @@ public class EmailController {
         User user = userRepository.findByEmail(email);
 
         if (user==null || !user.getName().equals(name))
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(responseData);;
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(responseData);
 
         if (what.equals("username")) {
             responseData.put("username", user.getUsername());
