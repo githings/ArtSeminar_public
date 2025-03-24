@@ -121,8 +121,6 @@ public class adminController {
                             @RequestParam(name = "size", required = false, defaultValue = "10") Integer pageSize,
                             @ModelAttribute CalendarEventDTO calendarEventDTO) {
 
-        System.out.println(calendarEventDTO.toString());
-
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
         User user = userRepository.findByUsername(username);
