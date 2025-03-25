@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.util.ContentCachingRequestWrapper;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -34,6 +35,7 @@ public class suspiciousRequestFilter extends OncePerRequestFilter {
         // URI 검사
         String uri = request.getRequestURI();
         String query = request.getQueryString();
+
         if (query != null && suspiciousKeywords.stream().anyMatch(query::contains)) {
             // 랜덤화된 상태코드로 오탐 유도
             int randomStatus = statusCodes.get(new Random().nextInt(statusCodes.size()));
@@ -48,19 +50,22 @@ public class suspiciousRequestFilter extends OncePerRequestFilter {
         }
 
         if ("POST".equalsIgnoreCase(request.getMethod())) {
-            String body = new BufferedReader(new InputStreamReader(request.getInputStream()))
-                    .lines().collect(Collectors.joining("\n"));
+//            String body = new BufferedReader(new InputStreamReader(request.getInputStream()))
+//                    .lines().collect(Collectors.joining("\n"));
 
-            if (uri.equals("/") || suspiciousKeywords.stream().anyMatch(body::contains)) {
+            if (uri.equals("/") ||
+//                    suspiciousKeywords.stream().anyMatch(body::contains) ||
+                    request.getHeader("User-Agent").contains("Go-http-client")
+            ) {
                 // 랜덤화된 상태코드로 오탐 유도
                 int randomStatus = statusCodes.get(new Random().nextInt(statusCodes.size()));
                 response.sendError(randomStatus, "Access Denied (randomized)");
 //            response.sendError(HttpServletResponse.SC_FORBIDDEN, "POST / is not allowed.");
 
-                log.warn("[Forbidden POST] Suspicious Parameter: {} at {}\nDetail parameter: {}",
-                        request.getRequestURI(),
+                log.warn("[Forbidden POST] Suspicious Parameter: {} at {}\nString query: {}",
+                        uri,
                         request.getRemoteAddr(),
-                        body);
+                        query);
                 return;
             }
         }
