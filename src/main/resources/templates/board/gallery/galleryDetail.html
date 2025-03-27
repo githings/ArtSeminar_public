@@ -61,9 +61,10 @@
             </nav>
 
 
-            <div class="pt-3 pb-3">
-                <div style="min-height: 500px;">
-                    <div th:utext="${gallery.story}">Gallery Story</div>
+            <div class="pt-3 pb-3" style="min-height: 300px">
+                <div class="ck-content">
+                    <div class="pb-3" th:utext="${gallery.story}">gallery Story</div>
+
                     <div th:each="fileName: ${gallery.file}" class="pt-5">
                         <img th:if="${#strings.endsWith(fileName, '.jpg')
                         or #strings.endsWith(fileName, '.jpeg')
