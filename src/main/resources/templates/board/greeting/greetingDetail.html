@@ -42,7 +42,7 @@
 <div th:replace="~{fragments/headerFragment :: header(user=${user})}"></div>
 <main class="main">
 <div style="margin-top: 150px;">
-    <div class="container text-start mt-5 border border-secondary my-1" style="width: 800px;">
+    <div class="container text-start mt-5 border border-secondary my-1" style="width: 800px;display: flex;flex-flow: column;">
         <div class="border-bottom pb-3">
             <h1 th:text="${greeting.title}" class="text-break" style="padding-top: 20px;">Greeting Title</h1>
             <div class="border-bottom pb-3">
@@ -80,18 +80,17 @@
                 </div>
             </div>
 
-            <div class="d-flex justify-content-center">
+        </div>
+        <div class="d-flex justify-content-center">
             <div class="d-flex justify-content-between" style="width: 800px;margin-top: 10px;">
                 <a href="/greeting" class="btn btn-outline-info custom-btn">목록</a>
                 <div class="btn-group" sec:authorize="isAuthenticated()" th:if="${greeting.getUsername() == #authentication.name}">
-                <a type="button" class="btn btn-outline-info custom-btn"
-                   th:href="@{/greeting/edit/{no}(no=${greeting.no})}">수정</a>
-                <a type="button" class="btn btn-outline-info custom-btn"
-                   th:href="@{/greeting/delete/{no}(no=${greeting.no})}">삭제</a>
+                    <a type="button" class="btn btn-outline-info custom-btn"
+                       th:href="@{/greeting/edit/{no}(no=${greeting.no})}">수정</a>
+                    <a type="button" class="btn btn-outline-info custom-btn"
+                       th:href="@{/greeting/delete/{no}(no=${greeting.no})}">삭제</a>
+                </div>
             </div>
-            </div>
-            </div>
-
         </div>
 
 

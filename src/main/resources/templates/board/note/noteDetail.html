@@ -42,7 +42,7 @@
 <div th:replace="~{fragments/headerFragment :: header(user=${user})}"></div>
 <main class="main">
 <div style="margin-top: 150px;">
-    <div class="container text-start mt-5 border border-secondary my-1" style="width: 800px;">
+    <div class="container text-start mt-5 border border-secondary my-1" style="width: 800px;display: flex;flex-flow: column;">
         <div class="border-bottom pb-3">
             <h1 th:text="${note.title}" class="text-break" style="padding-top: 20px;">note Title</h1>
             <div class="border-bottom pb-3">
@@ -80,7 +80,8 @@
                 </div>
             </div>
 
-            <div class="d-flex justify-content-center">
+        </div>
+        <div class="d-flex justify-content-center">
             <div class="d-flex justify-content-between" style="width: 800px;margin-top: 10px;">
                 <a href="/note" class="btn btn-outline-info custom-btn">목록</a>
 
@@ -91,8 +92,6 @@
                             onclick="deleteArticle()">삭제</button>
                 </div>
             </div>
-            </div>
-
         </div>
 
 
