@@ -124,6 +124,8 @@ public class MinutesService {
     public void updateMinutes(Long no, String title, String story,List<MultipartFile> files) {
 
         Minutes minutes = minutesRepository.findById(no).orElseThrow(() -> new RuntimeException("Minutes not found"));
+
+        fileService.updateFilesByParsingHTML(minutes.getStory(), story);
         minutes.setTitle(title);
         minutes.setStory(story);
 
@@ -162,6 +164,9 @@ public class MinutesService {
             //에디터 사진 삭제 기능 추가
             // fileService.deleteFile()
         }
+
+        fileService.updateFilesByParsingHTML(minutes.getStory(), null);
+
         minutesRepository.deleteById(no);
     }
 

@@ -1,7 +1,6 @@
 package com.artineer.artineer_renewal.service;
 
 import com.artineer.artineer_renewal.dto.GalleryDto;
-import com.artineer.artineer_renewal.entity.Exam;
 import com.artineer.artineer_renewal.entity.Gallery;
 import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.GalleryRepository;
@@ -10,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -19,17 +17,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class GalleryService {
@@ -128,6 +122,8 @@ public class GalleryService {
     // 글 수정
     public void updateGallery(Long no, String title, String story, List<MultipartFile> files){
         Gallery gallery = galleryRepository.findById(no).orElseThrow(()->new RuntimeException("Notice not found"));
+
+        fileService.updateFilesByParsingHTML(gallery.getStory(), story);
         gallery.setTitle(title);
         gallery.setStory(story);
 
@@ -161,6 +157,9 @@ public class GalleryService {
         if(gallery.getFile() != null) {
             deleteFiles(gallery.getFile());
         }
+
+        fileService.updateFilesByParsingHTML(gallery.getStory(), null);
+
         galleryRepository.deleteById(no);
     }
 

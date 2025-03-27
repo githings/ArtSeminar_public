@@ -123,6 +123,8 @@ public class ExamService {
     public void updateExam(Long no, String title, String story, List<MultipartFile> files) {
 
         Exam exam = examRepository.findById(no).orElseThrow(() -> new RuntimeException("Exam not found"));
+
+        fileService.updateFilesByParsingHTML(exam.getStory(), story);
         exam.setTitle(title);
         exam.setStory(story);
 
@@ -160,6 +162,9 @@ public class ExamService {
             //에디터 사진 삭제 기능 추가
             // fileService.deleteFile()
         }
+
+        fileService.updateFilesByParsingHTML(exam.getStory(), null);
+
         examRepository.deleteById(no);
     }
 

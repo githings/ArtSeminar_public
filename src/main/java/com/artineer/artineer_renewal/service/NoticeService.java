@@ -25,6 +25,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+
 @Service
 public class NoticeService {
 
@@ -125,6 +128,8 @@ public class NoticeService {
     public void updateNotice(Long no, String title, String story,List<MultipartFile> files) {
 
         Notice notice = noticeRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
+
+        fileService.updateFilesByParsingHTML(notice.getStory(), story);
         notice.setTitle(title);
         notice.setStory(story);
 
@@ -168,6 +173,8 @@ public class NoticeService {
             //에디터 사진 삭제 기능 추가
            // fileService.deleteFile()
         }
+
+        fileService.updateFilesByParsingHTML(notice.getStory(), null);
 
         noticeRepository.deleteById(no);
     }

@@ -1,18 +1,21 @@
 package com.artineer.artineer_renewal.service;
 
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.*;
+import java.util.List;
 import java.util.UUID;
 
 @Service
+@Slf4j
 public class FileService {
     @Value("${file.dir}")
     private String fileDir;
@@ -74,5 +77,37 @@ public class FileService {
         }
 
         return flag;
+    }
+
+    public boolean updateFilesByParsingHTML(String oldHTML, String newHTML) {
+        Document oldDoc = Jsoup.parse(oldHTML);
+        List<String> srcList = null;
+
+        if (newHTML == null) {
+            srcList = oldDoc.select("img")
+                    .stream()
+                    .map(img -> img.attr("src"))
+                    .toList();
+        }
+        else {
+            srcList = oldDoc.select("img")
+                    .stream()
+                    .filter(img -> !newHTML.contains(img.attr("src")))
+                    .map(img -> img.attr("src"))
+                    .toList();
+        }
+
+
+        try {
+            for (String fileName : srcList) {
+                fileName = fileName.split("/data/")[1];
+                deleteFile(fileName);
+            }
+        } catch (Exception e) {
+            log.error(e.getMessage());
+            return false;
+        }
+
+        return true;
     }
 }

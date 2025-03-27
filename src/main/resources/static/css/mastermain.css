@@ -1519,7 +1519,7 @@ header {
 }
 
 /* 상단 이미지와 카드 전체 크기를 맞추기 위한 추가 클래스 */
-.image {
+.cardViewImage {
   width: 100%; /* 카드의 너비에 맞춤 */
   height: 200px; /* 이미지 높이 */
   margin-bottom: 15px; /* 이미지와 텍스트 사이 간격 */

@@ -78,7 +78,7 @@
             </div>
 
             <div class="d-flex justify-content-center">
-                <div class="d-flex justify-content-between" style="width: 800px">
+                <div class="d-flex justify-content-between" style="width: 800px;margin-top: 10px;">
                     <a href="/gallery" class="btn btn-outline-info custom-btn">목록</a>
                     <div class="btn-group" sec:authorize="isAuthenticated()" th:if="${gallery.getUsername() == #authentication.name}">
                         <a type="button" class="btn btn-outline-info custom-btn"

@@ -114,6 +114,8 @@ public class NoteService
 
         Note note = noteRepository.findById(no).orElseThrow(() -> new RuntimeException("Notice not found"));
         if (!note.getPw().equals(pw)) return;
+
+        fileService.updateFilesByParsingHTML(note.getStory(), story);
         note.setTitle(title);
         note.setName(name);
         note.setPw(pw);
@@ -153,6 +155,8 @@ public class NoteService
             //에디터 사진 삭제 기능 추가
             // fileService.deleteFile()
         }
+
+        fileService.updateFilesByParsingHTML(note.getStory(), null);
 
         noteRepository.deleteById(no);
     }

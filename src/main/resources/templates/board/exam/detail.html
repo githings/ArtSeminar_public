@@ -52,7 +52,7 @@
             </div>
 
             <nav id="name" class="name d-flex justify-content-end">
-                <ul th:if="${!exam.getFile().isEmpty()}">
+                <ul th:if="${exam.getFile()!=null}">
                     <li class="dropdown"><span>파일 다운로드 ▼</span>
                         <ul style="transform: translateX(-65%);">
                             <li><div th:each="fileName: ${exam.file}" class="pt-3" >
@@ -81,7 +81,7 @@
             </div>
 
             <div class="d-flex justify-content-center">
-            <div class="d-flex justify-content-between" style="width: 800px">
+            <div class="d-flex justify-content-between" style="width: 800px;margin-top: 10px;">
                 <a href="/exam" class="btn btn-outline-info custom-btn">목록</a>
                 <div class="btn-group" sec:authorize="isAuthenticated()" th:if="${exam.getUsername() == #authentication.name}">
                 <a type="button" class="btn btn-outline-info custom-btn"

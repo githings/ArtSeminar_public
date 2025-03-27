@@ -128,6 +128,8 @@ public class GreetingService {
     public void updateGreeting(Long no, String title, String story, List<MultipartFile> files) {
 
         Greeting greeting = greetingRepository.findById(no).orElseThrow(() -> new RuntimeException("Greeting not found"));
+
+        fileService.updateFilesByParsingHTML(greeting.getStory(), story);
         greeting.setTitle(title);
         greeting.setStory(story);
 
@@ -165,6 +167,8 @@ public class GreetingService {
             //에디터 사진 삭제 기능 추가
             // fileService.deleteFile()
         }
+
+        fileService.updateFilesByParsingHTML(greeting.getStory(), null);
 
         greetingRepository.deleteById(no);
     }

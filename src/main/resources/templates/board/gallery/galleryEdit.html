@@ -69,10 +69,10 @@
                 <ul th:if="${gallery.file!= 'no_image.jpg'}">
                     <li class="dropdown"><span>등록된 파일 이름 ▼</span>
                         <ul>
-                            <li th:if="${greeting.getFile()!=null}">
+                            <li th:if="${gallery.getFile()!=null}">
                                 <a type="button" class="btn btn-outline-danger text-dark"
-                                   th:href="@{/gree/delete/{file}(file=${greeting.file})}">대표파일 전체 삭제(취소 불가)</a>
-                                <div th:each="fileName: ${greeting.file.split(',')}" th:if="${fileName != 'no_image.jpg'}">
+                                   th:href="@{/gree/delete/{file}(file=${gallery.file})}">대표파일 전체 삭제(취소 불가)</a>
+                                <div th:each="fileName: ${gallery.file.split(',')}" th:if="${fileName != 'no_image.jpg'}">
                                     <a th:text="${fileName.contains('_') ? fileName.split('_', 2)[1] : fileName }"></a>
                                     <br>
                                     <img th:src="@{'/data/' + ${fileName}}" style="max-height: 300px; max-width: 300px">

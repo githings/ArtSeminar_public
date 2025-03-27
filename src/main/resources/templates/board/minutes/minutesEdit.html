@@ -65,7 +65,7 @@
             <input type="file" id="file" name="file" multiple="multiple" >
 
             <nav id="name" class="name pt-3">
-                <ul th:if="${!minutes.getFile().isEmpty()}">
+                <ul th:if="${minutes.getFile()!=null}">
                     <li class="dropdown"><span>등록된 파일 이름 ▼</span>
                         <ul>
                             <li th:if="${greeting.getFile()!=null}">

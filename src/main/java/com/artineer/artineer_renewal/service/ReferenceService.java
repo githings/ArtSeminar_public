@@ -126,6 +126,8 @@ public class ReferenceService {
     public void updateReference(Long no, String title, String story, List<MultipartFile> files) {
 
         Reference reference = referenceRepository.findById(no).orElseThrow(() -> new RuntimeException("Reference not found"));
+
+        fileService.updateFilesByParsingHTML(reference.getStory(), story);
         reference.setTitle(title);
         reference.setStory(story);
 
@@ -163,6 +165,7 @@ public class ReferenceService {
             //에디터 사진 삭제 기능 추가
             // fileService.deleteFile()
         }
+        fileService.updateFilesByParsingHTML(reference.getStory(), null);
 
         referenceRepository.deleteById(no);
     }
