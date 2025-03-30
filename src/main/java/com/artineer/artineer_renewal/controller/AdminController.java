@@ -38,7 +38,7 @@ import java.util.Optional;
 
 @Controller
 @Slf4j
-public class adminController {
+public class AdminController {
 
     @Autowired
     private UserRepository userRepository;
@@ -192,7 +192,7 @@ public class adminController {
         String username = authentication.getName();
         User user = userRepository.findByUsername(username);
 
-        Pageable pageable = PageRequest.of(0,99999999);
+        Pageable pageable = PageRequest.of(page-1, pageSize);
 
         Page<Popup> popupPageable = popupRepository.findAll(pageable);
 

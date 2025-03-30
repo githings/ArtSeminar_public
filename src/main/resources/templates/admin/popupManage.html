@@ -78,7 +78,7 @@
         <!-- 검색 필터 -->
         <div class="table-responsive row mb-4">
           <div class="col-md-8 offset-md-2">
-            <form id="search-form" class="row" style="margin-left: 0;" th:action="@{/admin/calendar}" method="post">
+            <form id="search-form" class="row" style="margin-left: 0;" th:action="@{/admin/popup}" method="post">
               <div class="row justify-content-between mb-3">
                 <select class="col-2 form-select me-2" style="width: 7rem" name="query">
                   <option value="">검색항목</option>
@@ -121,8 +121,8 @@
 <!--                <span class="material-symbols-outlined form-check col-1" style="width: fit-content; height: fit-content; font-size: 30px; padding: 1px; writing-mode: vertical-lr; display: inline;">sync_alt</span>-->
               </div>
 
-<!--              <input type="hidden" th:if="${popupPageable.getPage()!=null}" th:value="${popupPageable.getPage().get()}" name="page">-->
-<!--              <input type="hidden" th:if="${popupPageable.getPageSize()!=null}" th:value="${popupPageable.getPageSize().get()}" name="pageSize">-->
+              <input type="hidden" th:if="${popupPageable.getNumber()!=null}" th:value="${popupPageable.getNumber()}" name="page">
+              <input type="hidden" th:if="${popupPageable.getNumberOfElements()!=null}" th:value="${popupPageable.getNumberOfElements()}" name="pageSize">
             </form>
           </div>
         </div>
@@ -147,7 +147,8 @@
             <tbody>
             <tr th:if="${popupPageable.getTotalPages()==0}"><td colspan="11" class="fs-2 text-center">찾으시는 사용자가 없습니다.</td></tr>
             <tr th:each="eachUser, iterStat : ${popupPageable}">
-              <td th:text="${popupPageable.getNumber() + iterStat.index+1}">출력인데스</td>
+<!--              <td th:text="${popupPageable.getNumber() + iterStat.index+1}">출력인데스</td>-->
+              <td th:text="${popupPageable.getNumber()*popupPageable.getSize() + iterStat.index+1}">출력인데스</td>
 
               <td th:text="${eachUser.getTitle()}" class="text-truncate" style="max-width: 150px">일정이름</td>
               <td th:text="${eachUser.getDescription()}" class="text-truncate" style="max-width: 200px">설명</td>
