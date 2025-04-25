@@ -3,7 +3,7 @@
       xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 
 <!-- Google tag (gtag.js) -->
-<script th:fragment="analyzer_over_head" async src="https://www.googletagmanager.com/gtag/js?id=G-FRKS3VWEDB"></script>
+<script th:fragment="top_of_head" async src="https://www.googletagmanager.com/gtag/js?id=G-FRKS3VWEDB"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -15,17 +15,20 @@
 
 
 
-<!-- Google Tag Manager -->
-<script th:fragment="tag_manager_over_head">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MVQKSBXK');</script>
-<!-- End Google Tag Manager -->
+<!--&lt;!&ndash; Google Tag Manager &ndash;&gt;-->
+<!--<script th:fragment="tag_manager_over_head">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':-->
+<!--        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],-->
+<!--    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=-->
+<!--    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);-->
+<!--})(window,document,'script','dataLayer','GTM-MVQKSBXK');</script>-->
+<!--&lt;!&ndash; End Google Tag Manager &ndash;&gt;-->
 
 <!-- Google Tag Manager (noscript) -->
-<noscript th:fragment="analyer_under_body"><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVQKSBXK"
-                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript th:fragment="top_of_body">
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVQKSBXK"
+            height="0" width="0" style="display:none;visibility:hidden">
+    </iframe>
+</noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 
