@@ -6,6 +6,7 @@
 
 
 <head>
+    <meta th:replace="~{fragments/globalFragment :: analyzer_over_head}">
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Artineer</title>
@@ -52,7 +53,7 @@
 
 
 <body class="index-page">
-
+<meta th:replace="~{fragments/globalFragment :: analyer_under_body}">
 <!--<header 부분은 templetes/header.html로 분리-->
 <div th:replace="~{fragments/headerFragment :: header(user=${user})}"></div>
 
