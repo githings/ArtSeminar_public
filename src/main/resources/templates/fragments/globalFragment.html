@@ -11,6 +11,11 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
 
+        gtag('consent', 'default', {
+            'ad_storage': 'granted',
+            'analytics_storage': 'granted'
+        });
+
         // GA4 설정 (측정 ID 연결)
         gtag('config', 'G-FRKS3VWEDB');
     </script>
@@ -68,7 +73,7 @@
                         </label>
                     </div>
                     <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" id="analyticsCookies">
+                        <input class="form-check-input" type="checkbox" id="analyticsCookies" checked>
                         <label class="form-check-label" for="analyticsCookies">
                             <strong>분석 정보</strong>
                             <div class="text-muted small">본 사이트와 방문자가 상호작용할 수 있게 돕습니다.</div>
