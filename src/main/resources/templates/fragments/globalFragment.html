@@ -11,12 +11,6 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
 
-        // Consent 상태 기본값 세팅
-        gtag('consent', 'default', {
-            'ad_storage': 'granted',
-            'analytics_storage': 'granted'
-        });
-
         // GA4 설정 (측정 ID 연결)
         gtag('config', 'G-FRKS3VWEDB');
     </script>
@@ -40,6 +34,58 @@
     </iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+
+
+
+<!-- 2. 쿠키 동의 팝업 HTML -->
+<div class="cookie-consent" id="cookieConsent" th:fragment="bottom_of_main">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h5>사용자 쿠키 동의</h5>
+                <p class="mb-3">
+                    본 사이트는 사용자 경험 향상 및 웹사이트 트래픽 분석을 위해 쿠키를 사용합니다. "모두 동의"를 클릭함으로써, 쿠키 사용에 동의하게 됩니다.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <button class="btn btn-outline-light me-2 mb-2" onclick="toggleSettings()">쿠키 설정</button>
+                <button class="btn btn-secondary mb-2" onclick="acceptNecessary()">필수사항 동의</button>
+                <button class="btn btn-primary me-2 mb-2" onclick="acceptAll()">모두 동의</button>
+            </div>
+        </div>
+
+        <!-- Cookie Settings Panel -->
+        <div class="cookie-settings mt-3" id="cookieSettings">
+            <div class="row">
+                <div class="col-md-12">
+                    <h6 class="mb-3">쿠키 설정</h6>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="necessaryCookies" checked disabled>
+                        <label class="form-check-label" for="necessaryCookies">
+                            <strong>필수사항 쿠기</strong>
+                            <div class="text-muted small">본 사이트를 정상적으로 이용하기 위해서 필요합니다.</div>
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="analyticsCookies">
+                        <label class="form-check-label" for="analyticsCookies">
+                            <strong>분석 정보</strong>
+                            <div class="text-muted small">본 사이트와 방문자가 상호작용할 수 있게 돕습니다.</div>
+                        </label>
+                    </div>
+                    <!--                    <div class="form-check mb-3">-->
+                    <!--                        <input class="form-check-input" type="checkbox" id="marketingCookies">-->
+                    <!--                        <label class="form-check-label" for="marketingCookies">-->
+                    <!--                            <strong>마케팅 정보</strong>-->
+                    <!--                            <div class="text-muted small">최적화된 마케팅을 경험하실 수 있습니다.</div>-->
+                    <!--                        </label>-->
+                    <!--                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 </html>

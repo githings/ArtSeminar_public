@@ -1,4 +1,75 @@
+/*사용자 행동 추적 동의 배너 (구글 애널리스틱) 시작*/
+window.load = () => {
+    // Consent 상태 기본값 세팅
+    if (localStorage.getItem('analyticsCookies')) {
+        gtag('consent', 'default', {
+            'ad_storage': 'granted',
+            'analytics_storage': 'granted'
+        });
+    }
+}
+// Show cookie consent banner
+function showCookieConsent() {
+    const consent = document.getElementById('cookieConsent');
+    consent.classList.add('show');
+}
 
+// Check if cookie consent was previously given
+if (!localStorage.getItem('cookieConsent')) {
+    // Show banner after a short delay
+    setTimeout(showCookieConsent, 1000);
+}
+
+function toggleSettings() {
+    const settings = document.getElementById('cookieSettings');
+    settings.classList.toggle('show');
+}
+
+function acceptAll() {
+    const analyticsCookies = document.getElementById('analyticsCookies');
+    // const marketingCookies = document.getElementById('marketingCookies');
+
+    analyticsCookies.checked = true;
+    // marketingCookies.checked = true;
+
+    saveCookiePreferences();
+}
+
+function acceptNecessary() {
+    const analyticsCookies = document.getElementById('analyticsCookies');
+    // const marketingCookies = document.getElementById('marketingCookies');
+
+    analyticsCookies.checked = false;
+    // marketingCookies.checked = false;
+
+    saveCookiePreferences();
+}
+
+function saveCookiePreferences() {
+    const consent = document.getElementById('cookieConsent');
+    const analyticsCookies = document.getElementById('analyticsCookies').checked;
+    // const marketingCookies = document.getElementById('marketingCookies').checked;
+
+    localStorage.setItem('cookieConsent', 'true');
+    localStorage.setItem('analyticsCookies', analyticsCookies);
+    // localStorage.setItem('marketingCookies', marketingCookies);
+
+    consent.classList.add('hiding');
+    setTimeout(() => {
+        consent.classList.remove('show', 'hiding');
+    }, 300);
+
+    gtag('consent', 'default', {
+        'ad_storage': analyticsCookies ? 'granted' : undefined,
+        'analytics_storage': analyticsCookies ? 'granted' : undefined,
+    });
+
+    console.log('Preferences saved:', {
+        analytics: analyticsCookies,
+        // marketing: marketingCookies
+    });
+}
+/*사용자 행동 추적 동의 배너 (구글 애널리스틱) 끝*/
 
 (function() {
   "use strict";

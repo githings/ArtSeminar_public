@@ -115,6 +115,7 @@
 
   <!-- Preloader -->
 <!--  <div id="preloader"></div>-->
+<div th:replace="~{fragments/globalFragment :: bottom_of_main}"></div>
 </body>
 
 <!-- Vendor JS Files -->
@@ -129,6 +130,6 @@
 <script th:src="@{/js/signFind.js}"></script>
 
 <!-- Main JS File -->
-<script src="/assets/js/main.js"></script>
+<script th:src="@{/js/mastermain.js}"></script>
 
 </html>
