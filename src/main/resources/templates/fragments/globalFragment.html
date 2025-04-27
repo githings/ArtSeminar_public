@@ -3,20 +3,24 @@
       xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 
 <!-- Google tag (gtag.js) -->
-<script th:fragment="top_of_head" async src="https://www.googletagmanager.com/gtag/js?id=G-FRKS3VWEDB"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+<th:block th:fragment="top_of_head">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRKS3VWEDB"></script>
 
-    // ✨ Consent 상태 기본값 세팅
-    gtag('consent', 'default', {
-        'ad_storage': 'granted',         // 광고 저장소 허용
-        'analytics_storage': 'granted'   // 분석 데이터 저장소 허용
-    });
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
 
-    gtag('config', 'G-FRKS3VWEDB');
-</script>
+        // Consent 상태 기본값 세팅
+        gtag('consent', 'default', {
+            'ad_storage': 'granted',
+            'analytics_storage': 'granted'
+        });
+
+        // GA4 설정 (측정 ID 연결)
+        gtag('config', 'G-FRKS3VWEDB');
+    </script>
+</th:block>
 
 
 
