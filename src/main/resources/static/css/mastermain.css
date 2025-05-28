@@ -1907,6 +1907,15 @@ footer strong {
 .cookie-consent p {
   margin: 0 !important;
 }
+
+.cookie-consent *, ::after, ::before {
+  box-sizing: border-box; !important;
+}
+
+.cookie-consent .container {
+  display: block;
+  height: auto;
+}
 /*사용자 행동 추적 동의 배너 (구글 애널리스틱) 끝*/
 
 

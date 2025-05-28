@@ -290,7 +290,10 @@
   <!-- Preloader -->
 <!--  <div id="preloader"></div>-->
 
-  <!-- Vendor JS Files -->
+<div th:replace="~{fragments/globalFragment :: bottom_of_main}"></div>
+</body>
+
+<!-- Vendor JS Files -->
 <script th:src="@{../assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
 <script th:src="@{../assets/vendor/php-email-form/validate.js}"></script>
 <script th:src="@{../assets/vendor/aos/aos.js}"></script>
@@ -302,23 +305,20 @@
 <!--<script th:inline="javascript">-->
 <!--  var list = /*[[${list}]]*/ [];-->
 <!--</script>-->
-  <script th:inline="javascript">
-    query = [[${calendarEventDTO.getQuery().orElse('')}]]
-    startDateTime = [[${calendarEventDTO.getStart().orElse(null)}]]
-    endDateTime = [[${calendarEventDTO.getEnd().orElse(null)}]]
-    sort = [[${calendarEventDTO.getSort().orElse('endDate')}]]
-    order = [[${calendarEventDTO.getOrder().orElse('ASC')}]]
+<script th:inline="javascript">
+  query = [[${calendarEventDTO.getQuery().orElse('')}]]
+  startDateTime = [[${calendarEventDTO.getStart().orElse(null)}]]
+  endDateTime = [[${calendarEventDTO.getEnd().orElse(null)}]]
+  sort = [[${calendarEventDTO.getSort().orElse('endDate')}]]
+  order = [[${calendarEventDTO.getOrder().orElse('ASC')}]]
 
 
-    eventForEdit = /*[[${calenderEventList}]]*/ [];
-  </script>
+  eventForEdit = /*[[${calenderEventList}]]*/ [];
+</script>
 
-  <script th:src="@{/js/adminCalendar.js}"></script>
+<script th:src="@{/js/adminCalendar.js}"></script>
 
-  <!-- Main JS File -->
-  <script th:src="@{../assets/js/main.js}"></script>
-
-<div th:replace="~{fragments/globalFragment :: bottom_of_main}"></div>
-</body>
+<!-- Main JS File -->
+<script th:src="@{/js/mastermain.js}"></script>
 
 </html>
