@@ -33,11 +33,11 @@ public class EmailService {
 
         try {
             emailSender.send(emailForm);
-        } catch (RuntimeException e) {
+        } catch (Exception e) {
             log.warn("MailService.sendEmail exception occur toEmail: {}, " +
-                    "title: {}, text: {}", toEmail, title, text);
-//            throw new  BusinessLogicException(ExceptionCode.UNABLE_TO_SEND_EMAIL);
-//            throw e;
+                    "title: {}, text: {}, Exception msg : {} - {}", toEmail, title, text, e.getMessage(), e.getStackTrace());
+            System.out.println(e.getMessage());
+            throw e;
         }
     }
 

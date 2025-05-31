@@ -142,8 +142,12 @@ try {
                 alert(`${formdata.get("email")}(으)로 인증번호가 발송되었습니다.`)
                 sendBtn.innerHTML = "발송됨"
             }
-            else {
+            else if (res.status === 404 ) {
                 alert("회원 정보를 찾을 수 없습니다.")
+                sendBtn.innerHTML = "발송"
+            }
+            else {
+                alert("메일 서버에 문제가 발생하였습니다.")
                 sendBtn.innerHTML = "발송"
             }
             sendBtn.style.backgroundColor = "var(--subtle)"
