@@ -32,6 +32,7 @@ public class UserDto {
 
     private Integer year;
     private String role;
+    private int appraisal;
     private String regdate;
     private String ip;
 
@@ -50,6 +51,7 @@ public class UserDto {
                 .detailAddress(detailAddress)
                 .year(year)
                 .role(role)
+                .appraisal(appraisal)
                 .regdate(regdate)
                 .ip(ip)
                 .build();

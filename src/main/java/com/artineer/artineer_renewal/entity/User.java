@@ -48,6 +48,7 @@ public class User implements UserDetails {
     private int year;
     @Column(name = "level")
     private String role;
+    private int appraisal;
     private String regdate;
     private String ip;
 
@@ -57,7 +58,7 @@ public class User implements UserDetails {
 
     @Builder
     public User(Long no, String username, String password, String name, String sex, String birth,
-                      String tel, String email, String zipcode, String roadAddress, String detailAddress, int year, String role, String regdate, String ip, Timestamp deletedAt) {
+                      String tel, String email, String zipcode, String roadAddress, String detailAddress, int year, String role, int appraisal, String regdate, String ip, Timestamp deletedAt) {
         this.no = no;
         this.username = username;
         this.password = password;
@@ -73,6 +74,7 @@ public class User implements UserDetails {
 
         this.year = year;
         this.role = role;
+        this.appraisal = appraisal;
         this.regdate = regdate;
         this.ip = ip;
 

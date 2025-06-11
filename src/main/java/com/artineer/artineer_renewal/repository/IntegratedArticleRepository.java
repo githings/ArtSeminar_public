@@ -105,8 +105,20 @@ public class IntegratedArticleRepository {
                 Integer comment = ((Number) row[8]).intValue();
 //                List<Comment> comments = commentRepository.findAllByBbsNo(id);
                 List<Comment> comments = commentMap.getOrDefault(id, new ArrayList<>());
-                String regdate = ((String) row[9]);
-                String ip = ((String) row[10]);
+
+                Integer appraisal = null;
+                String regdate;
+                String ip;
+
+                if (row[9] instanceof Number) {
+                    appraisal = ((Number) row[9]).intValue();
+                    regdate = ((String) row[10]);
+                    ip = ((String) row[11]);
+                }
+                else {
+                    regdate = ((String) row[9]);
+                    ip = ((String) row[10]);
+                }
 
                 IntegratedArticle article = new IntegratedArticle(
                         id.longValue(),
@@ -121,7 +133,8 @@ public class IntegratedArticleRepository {
                         user,
                         name,
                         year,
-                        tableName
+                        tableName,
+                        appraisal
                 );
                 integratedList.add(article);
             }

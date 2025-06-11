@@ -32,9 +32,10 @@ public class ExamDto {
     private String username;
     private String name;
     private int year;
+    private int appraisal;
 
     @Builder
-    public ExamDto(Long no, String title, String story, int hit, String username, String name,int year, String regdate, List<String> file, List<Comment> comments) {
+    public ExamDto(Long no, String title, String story, int hit, String username, String name,int year, String regdate, List<String> file, List<Comment> comments, int appraisal) {
         this.no = no;
         this.title = title;
         this.story = story;
@@ -45,6 +46,7 @@ public class ExamDto {
         this.year = year;
         this.file = file;
         this.comments = comments;
+        this.appraisal = appraisal;
     }
 
     public List<String> getFile(List<String> file) {

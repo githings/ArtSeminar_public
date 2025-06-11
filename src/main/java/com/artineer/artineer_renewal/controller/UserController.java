@@ -85,6 +85,7 @@ public class UserController {
                 userDto.getDetailAddress(),
                 userDto.getYear(),
                 "ROLE_GUEST",
+                0,
                 formattedDate,
                 request.getRemoteAddr(),
                 null

@@ -26,6 +26,7 @@ public class Exam {
     private int hit;
     private String file;
     private int comment; // 댓글 개수
+    private int appraisal;
 
     @OneToMany(mappedBy = "bbsNo", cascade = CascadeType.REMOVE, orphanRemoval = true, targetEntity = Comment.class)
 //    @JoinColumn(name = "bbs_no", referencedColumnName = "no")

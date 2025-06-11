@@ -116,7 +116,9 @@ public class ExamService {
                 exam.getYear(),
                 exam.getRegdate(),
                 fileNames,
-                exam.getComments());
+                exam.getComments(),
+                exam.getAppraisal()
+        );
     }
 
     // 글 수정
