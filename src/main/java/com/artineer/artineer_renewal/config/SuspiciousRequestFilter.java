@@ -5,9 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import org.springframework.web.util.ContentCachingRequestWrapper;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -18,9 +16,8 @@ import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.Optional;
 
-@Component
 @Slf4j
-public class suspiciousRequestFilter extends OncePerRequestFilter {
+public class SuspiciousRequestFilter extends OncePerRequestFilter {
 
     private final List<Integer> statusCodes = Arrays.asList(
             401, 403, 404, 405, 418, 429, 451

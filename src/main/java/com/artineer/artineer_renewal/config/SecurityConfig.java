@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.MessageDigestPasswordEncoder
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import java.security.MessageDigest;
@@ -91,9 +92,15 @@ public class SecurityConfig {
                 .exceptionHandling(exception -> exception
 //                        .accessDeniedHandler(new CustomAccessDeniedHandler())
                         .accessDeniedPage("/access-denied")
-                );
+                )
+                .addFilterBefore(suspiciousRequestFilter(), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    @Bean
+    public SuspiciousRequestFilter suspiciousRequestFilter() {
+        return new SuspiciousRequestFilter();
     }
 
 //    public AccessDeniedHandler customAccessDeniedHandler() {

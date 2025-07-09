@@ -106,7 +106,7 @@ public class ExamController {
 
         ExamDto exam = examService.getExamByNo(no);
         if (exam == null)  throw new IllegalArgumentException("해당 게시글을 찾을 수 없습니다.");
-        if (exam.getAppraisal() > user.getAppraisal()) throw new AccessDeniedException("열람 권한이 없습니다.");
+        if (exam.getAppraisal() > user.getAppraisal() && !exam.getUsername().equals(username)) throw new AccessDeniedException("열람 권한이 없습니다.");
 
 
         // 조회수 증가
