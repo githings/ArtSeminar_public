@@ -10,6 +10,8 @@ import com.artineer.artineer_renewal.repository.NoteRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import org.jsoup.Jsoup;
+import org.jsoup.safety.Safelist;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +30,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class NoteService
@@ -72,7 +75,8 @@ public class NoteService
         Note note = new Note();
         note.setName(name);
         note.setTitle(title);
-        note.setStory(story);
+        String safeStory = Jsoup.clean(story, Safelist.basic());
+        note.setStory(safeStory);
         note.setPw(pw);
         note.setFile(fileNameString); // 파일명 리스트
         note.setRegdate(formattedDate);
@@ -85,7 +89,7 @@ public class NoteService
 
     // 글 상세 조회
     public NoteDto getNoteByNo(Long no) {
-        Note note = noteRepository.findById(no).orElseThrow(() -> new RuntimeException("페이지를 찾을 수 없습니다."));
+        Note note = noteRepository.findById(no).orElseThrow(() -> new NoSuchElementException("페이지를 찾을 수 없습니다."));
 
         // db 저장된 파일명 ,로 분리하여 리스트화
         String fileNameString = note.getFile();

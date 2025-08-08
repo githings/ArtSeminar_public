@@ -60,9 +60,10 @@
 
                 <div class="d-flex justify-content-end">
                     <a href="/note" class="btn btn-outline-info custom-btn">취소</a>
-                    <button type="submit" class="btn btn-outline-info custom-btn">등록</button>
+                    <button type="submit" class="btn btn-outline-info custom-btn disabled">등록</button>
                 </div>
 
+                <div id="turnstile-cf-chl-widget-response" class="inputBox"></div>
         </form>
     </div>
 
@@ -324,6 +325,27 @@
         if ( window.location.protocol === 'file:' ) {
             alert( 'This sample requires an HTTP server. Please serve this file with a web server.' );
         }
+    };
+</script>
+
+<script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback"
+        defer
+></script>
+
+
+<script>
+    window.onloadTurnstileCallback = function () {
+        turnstile.render("#turnstile-cf-chl-widget-response", {
+            sitekey: "0x4AAAAAAAz5wdt4VsghBRWI",
+            // 강제 상호작용키 3x00000000000000000000FF-->
+            size: "flexible",
+            appearance: "interaction-only",
+            callback: function (token) {
+                console.log(token + document.querySelector("button[type='submit']").disabled);
+                document.querySelector("button[type='submit']").classList.remove("disabled");
+            },
+        });
     };
 </script>
 

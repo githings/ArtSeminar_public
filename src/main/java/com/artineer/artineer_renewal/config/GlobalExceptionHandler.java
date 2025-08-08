@@ -5,9 +5,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.http.HttpStatus;
@@ -27,6 +29,16 @@ public class GlobalExceptionHandler {
         model.addAttribute("errorMessage", ex.getMessage());
         return "error/errorPage";
     }
+
+    @ExceptionHandler({MissingServletRequestParameterException.class, MissingServletRequestPartException.class})
+    public String handleMissingParam(Exception ex, Model model, HttpServletRequest request) {
+//        loggingWarn(request, ex);
+
+        model.addAttribute("errorCode", 400);
+        model.addAttribute("errorMessage", "필요한 정보가 없습니다.");
+        return "error/errorPage";
+    }
+
 
     @ExceptionHandler(AccessDeniedException.class)
     public String handleAccessDeniedException(AccessDeniedException ex, Model model, HttpServletRequest request) {
@@ -62,7 +74,7 @@ public class GlobalExceptionHandler {
         loggingError(request, ex);
 
         model.addAttribute("errorCode", 500);
-        model.addAttribute("errorMessage", "\n작업을 수행하는 도중에 문제가 발생했습니다.");
+        model.addAttribute("errorMessage", ex.getMessage() != null ? ex. getMessage() : "\n작업을 수행하는 도중에 문제가 발생했습니다.");
         return "error/errorPage";
     }
 

@@ -10,6 +10,7 @@ import com.artineer.artineer_renewal.repository.NoteRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
 import com.artineer.artineer_renewal.service.IntegratedArticleService;
 import com.artineer.artineer_renewal.service.NoteService;
+import com.artineer.artineer_renewal.service.TurnstileService;
 import com.artineer.artineer_renewal.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -19,6 +20,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -29,6 +31,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.net.ProtocolException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -41,11 +44,14 @@ public class NoteController {
     private NoteService noteService;
     @Autowired
     private IntegratedArticleService integratedArticleService;
-
+    @Autowired
+    private HttpServletRequest request;
     @Autowired
     private UserService userService;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private TurnstileService turnstileService;
 
     @GetMapping("/note")
     public String notes(Model model,
@@ -80,7 +86,11 @@ public class NoteController {
 
     /* 글 작성 */
     @PostMapping("/note/new")
-    public String createNote(@RequestParam String name,@RequestParam String pw, @RequestParam String title, @RequestParam String story, @RequestParam("file") List<MultipartFile> file) {
+    public String createNote(@RequestParam String name,@RequestParam String pw, @RequestParam String title, @RequestParam String story, @RequestParam("file") List<MultipartFile> file,
+                             @RequestParam(value = "cf-turnstile-response", required = true) String turnstileKey) throws ProtocolException {
+
+        boolean isBot = !turnstileService.getVerification(turnstileKey, request);
+        if (isBot) throw new AccessDeniedException("의심적인 활동입니다. 나중에 다시 시도해주세요.");
 
         // 파일이 없으면 비어있는 리스트 처리
         if(file == null || file.isEmpty()) {

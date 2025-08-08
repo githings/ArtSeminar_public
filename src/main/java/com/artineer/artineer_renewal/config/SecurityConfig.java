@@ -6,6 +6,7 @@ import com.artineer.artineer_renewal.security.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -88,11 +89,12 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/")
                         .invalidateHttpSession(true) // 세션 무효화
                         .permitAll()
-                )
-                .exceptionHandling(exception -> exception
-//                        .accessDeniedHandler(new CustomAccessDeniedHandler())
-                        .accessDeniedPage("/access-denied")
-                )
+                ).exceptionHandling(httpSecurityExceptionHandlingConfigurer -> {
+                    httpSecurityExceptionHandlingConfigurer.accessDeniedHandler(
+                            (request, response, accessDeniedException) -> {
+                        throw accessDeniedException;  // DispatcherServlet에게 예외 전달
+                    });
+                })
                 .addFilterBefore(suspiciousRequestFilter(), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

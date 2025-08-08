@@ -70,6 +70,7 @@ public class IntegratedArticleRepository {
 
             // 쿼리문을 만든다. 반환은 Object 배열로 한다.
             Query query = entityManager.createNativeQuery(sql.toString(), Object.class);
+            // todo hongqls02 유저네임과 hongqls02e 유저네임이 같이 쿼리됨.
             if (!queryValue.isBlank()) query.setParameter("queryValue", "%" + queryValue + "%");
             List<Object[]> resultList = query.getResultList();
 

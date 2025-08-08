@@ -237,3 +237,4 @@ application.properties
 /src/main/java/com/artineer/artineer_renewal/dto/JusoDto.java
 /logs/
 /src/main/resources/application-prod.properties
+/src/main/resources/application.properties
