@@ -85,12 +85,35 @@ public class NoteController {
     }
 
     /* 글 작성 */
+    // honeyPot = 봇 방지용 빈 문자열 받기
     @PostMapping("/note/new")
-    public String createNote(@RequestParam String name,@RequestParam String pw, @RequestParam String title, @RequestParam String story, @RequestParam("file") List<MultipartFile> file,
-                             @RequestParam(value = "cf-turnstile-response", required = true) String turnstileKey) throws ProtocolException {
+    public String createNote(@RequestParam(value = "name1") String honeyPot,
+                             @RequestParam(value = "name2") String name,
+                             @RequestParam String pw, @RequestParam String title, @RequestParam String story, @RequestParam("file") List<MultipartFile> file,
+                             @RequestParam(value = "cf-turnstile-response", required = true) String turnstileKey,
+                             HttpSession session
+                             ) throws ProtocolException {
 
-        boolean isBot = !turnstileService.getVerification(turnstileKey, request);
-        if (isBot) throw new AccessDeniedException("의심적인 활동입니다. 나중에 다시 시도해주세요.");
+        Long startTime = (Long) session.getAttribute("write_start_time");
+        long currentTime = System.currentTimeMillis();
+
+        // 1. 시간 검증 (5초 미만 컷)
+        boolean isTooFast = (startTime == null || (currentTime - startTime) < 5000);
+
+        // 2. 허니팟 검증 (값이 있으면 봇!)
+        // HTML에서 sid 필드는 반드시 보이지 않게 처리되어 있어야 합니다.
+        boolean isHoneypotFilled = (honeyPot != null && !honeyPot.isEmpty());
+
+        // 3. 턴스타일 검증
+        boolean isTurnstileFailed = !turnstileService.getVerification(turnstileKey, request);
+
+        if (isTooFast || isHoneypotFilled || isTurnstileFailed) {
+//            log.warn("Bot detected - Fast: {}, Honeypot: {}, Turnstile: {}", isTooFast, isHoneypotFilled, isTurnstileFailed);
+            throw new AccessDeniedException("의심적인 활동입니다. 잠시 후 다시 시도해주세요.");
+        }
+
+        // 성공 시 세션 비우기
+        session.removeAttribute("write_start_time");
 
         // 파일이 없으면 비어있는 리스트 처리
         if(file == null || file.isEmpty()) {
@@ -103,7 +126,8 @@ public class NoteController {
 
     /* 새 글 작성 */
     @GetMapping("/note/new")
-    public String showNewNote(Model model) {
+    public String showNewNote(Model model, HttpSession session) {
+        session.setAttribute("write_start_time", System.currentTimeMillis());
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
         User user = userRepository.findByUsername(username);
