@@ -8,12 +8,14 @@ import com.artineer.artineer_renewal.entity.Notice;
 import com.artineer.artineer_renewal.entity.User;
 import com.artineer.artineer_renewal.repository.NoteRepository;
 import com.artineer.artineer_renewal.repository.UserRepository;
+import com.artineer.artineer_renewal.security.CustomAuthenticationFailureHandler;
 import com.artineer.artineer_renewal.service.IntegratedArticleService;
 import com.artineer.artineer_renewal.service.NoteService;
 import com.artineer.artineer_renewal.service.TurnstileService;
 import com.artineer.artineer_renewal.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
@@ -52,6 +54,8 @@ public class NoteController {
     private UserRepository userRepository;
     @Autowired
     private TurnstileService turnstileService;
+
+    private static final org.slf4j.Logger log = LoggerFactory.getLogger(NoteController.class);
 
     @GetMapping("/note")
     public String notes(Model model,
@@ -98,7 +102,7 @@ public class NoteController {
         long currentTime = System.currentTimeMillis();
 
         // 1. 시간 검증 (5초 미만 컷)
-        boolean isTooFast = (startTime == null || (currentTime - startTime) < 5000);
+        boolean isTooFast = (startTime == null || (currentTime - startTime) < 5500);
 
         // 2. 허니팟 검증 (값이 있으면 봇!)
         // HTML에서 sid 필드는 반드시 보이지 않게 처리되어 있어야 합니다.
@@ -107,8 +111,12 @@ public class NoteController {
         // 3. 턴스타일 검증
         boolean isTurnstileFailed = !turnstileService.getVerification(turnstileKey, request);
 
+        log.info("Debug - startTime: {}, currentTime: {}, diff: {}, sid: '{}'",
+                startTime, currentTime, (startTime != null ? currentTime - startTime : "N/A"), honeyPot);
+
+
         if (isTooFast || isHoneypotFilled || isTurnstileFailed) {
-//            log.warn("Bot detected - Fast: {}, Honeypot: {}, Turnstile: {}", isTooFast, isHoneypotFilled, isTurnstileFailed);
+            log.warn("Bot detected - Fast: {}, Honeypot: {}, Turnstile: {}, IPAddr: {}", isTooFast, isHoneypotFilled, isTurnstileFailed, request.getRemoteAddr());
             throw new AccessDeniedException("의심적인 활동입니다. 잠시 후 다시 시도해주세요.");
         }
 
