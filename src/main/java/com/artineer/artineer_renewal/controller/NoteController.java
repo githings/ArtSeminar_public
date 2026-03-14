@@ -89,35 +89,64 @@ public class NoteController {
     }
 
     /* 글 작성 */
-    // honeyPot = 봇 방지용 빈 문자열 받기
     @PostMapping("/note/new")
-    public String createNote(@RequestParam(value = "name1") String honeyPot,
-                             @RequestParam(value = "name2") String name,
-                             @RequestParam String pw, @RequestParam String title, @RequestParam String story, @RequestParam("file") List<MultipartFile> file,
+    public String createNote(@RequestParam Map<String, String> allParams,
+                             @RequestParam String pw,
+                             @RequestParam String title,
+                             @RequestParam String story,
+                             @RequestParam("file") List<MultipartFile> file,
                              @RequestParam(value = "cf-turnstile-response", required = true) String turnstileKey,
+                             @RequestParam(value = "field_token", required = true) String fieldToken,
+                             @RequestParam(value = "submit_now", required = false) String fakeSubmit,
                              HttpSession session
                              ) throws ProtocolException {
 
         Long startTime = (Long) session.getAttribute("write_start_time");
         long currentTime = System.currentTimeMillis();
 
+        // field_token 파싱 (형식: "실제필드명|허니팟필드명")
+        String[] tokens = fieldToken.split("\\|");
+        if (tokens.length != 2) {
+            log.warn("Invalid field token format: {}, IPAddr: {}", fieldToken, request.getRemoteAddr());
+            throw new AccessDeniedException("잘못된 요청입니다.");
+        }
+
+        String realNameField = tokens[0];
+        String honeypotField = tokens[1];
+
+        // 실제 name 값 가져오기
+        String name = allParams.get(realNameField);
+        String honeypotValue = allParams.get(honeypotField);
+
         // 1. 시간 검증 (5초 미만 컷)
         boolean isTooFast = (startTime == null || (currentTime - startTime) < 5500);
 
         // 2. 허니팟 검증 (값이 있으면 봇!)
-        // HTML에서 sid 필드는 반드시 보이지 않게 처리되어 있어야 합니다.
-        boolean isHoneypotFilled = (honeyPot != null && !honeyPot.isEmpty());
+        boolean isHoneypotFilled = (honeypotValue != null && !honeypotValue.isEmpty());
 
-        // 3. 턴스타일 검증
+        // 3. 가짜 submit 버튼 클릭 검증 (submit_now 파라미터 존재하면 봇!)
+        boolean isFakeSubmitClicked = (fakeSubmit != null);
+
+        // 4. 턴스타일 검증
         boolean isTurnstileFailed = !turnstileService.getVerification(turnstileKey, request);
 
-        log.info("Debug - startTime: {}, currentTime: {}, diff: {}, sid: '{}'",
-                startTime, currentTime, (startTime != null ? currentTime - startTime : "N/A"), honeyPot);
+        // 5. 필드명 검증 (name으로 시작하는지 확인)
+        boolean isInvalidFieldName = !realNameField.startsWith("name_") || !honeypotField.startsWith("name_");
+
+        log.info("Debug - startTime: {}, currentTime: {}, diff: {}, honeypot: '{}', fakeSubmit: {}, realField: {}, honeypotField: {}",
+                startTime, currentTime, (startTime != null ? currentTime - startTime : "N/A"),
+                honeypotValue, fakeSubmit, realNameField, honeypotField);
 
 
-        if (isTooFast || isHoneypotFilled || isTurnstileFailed) {
-            log.warn("Bot detected - Fast: {}, Honeypot: {}, Turnstile: {}, IPAddr: {}", isTooFast, isHoneypotFilled, isTurnstileFailed, request.getRemoteAddr());
+        if (isTooFast || isHoneypotFilled || isFakeSubmitClicked || isTurnstileFailed || isInvalidFieldName) {
+            log.warn("Bot detected - Fast: {}, Honeypot: {}, FakeSubmit: {}, Turnstile: {}, InvalidField: {}, IPAddr: {}",
+                    isTooFast, isHoneypotFilled, isFakeSubmitClicked, isTurnstileFailed, isInvalidFieldName, request.getRemoteAddr());
             throw new AccessDeniedException("의심적인 활동입니다. 잠시 후 다시 시도해주세요.");
+        }
+
+        // name 필드 값이 없으면 오류
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("이름을 입력해주세요.");
         }
 
         // 성공 시 세션 비우기
@@ -128,7 +157,7 @@ public class NoteController {
             file = new ArrayList<>();
         }
 
-        noteService.createNote(name, pw,title, story, file);
+        noteService.createNote(name, pw, title, story, file);
         return "redirect:/note";
     }
 
