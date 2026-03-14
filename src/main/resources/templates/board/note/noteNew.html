@@ -44,11 +44,11 @@
 
 <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 100px; margin-top: 150px; ">
     <div class="d-flex justify-content-center container custom-width" style="max-width: 1000px">
-            <form class="container mt-5" th:action="@{/note/new}" method="post" enctype="multipart/form-data" >
+            <form class="container mt-5" th:action="@{/note/new}" method="post" enctype="multipart/form-data" id="noteForm">
                 <div>
                 <input type="text" id="title" name="title" required class="container custom-width fs-3 border-0 border-bottom" placeholder="Title"><br><br>
                     <div class="d-flex flex-grow-0">
-                    <input type="text" id="name" name="name2" required class="container custom-width fs-5 border-0 border-bottom p-1" placeholder="Name">
+                    <input type="text" id="name" required class="container custom-width fs-5 border-0 border-bottom p-1" placeholder="Name">
                     <input type="text" id="pw" name="pw" required class="container custom-width fs-5 border-0 border-bottom p-1" placeholder="Password">
                     </div>
                 </div>
@@ -60,14 +60,20 @@
 
                 <div class="d-flex justify-content-end">
                     <a href="/note" class="btn btn-outline-info custom-btn">취소</a>
-                    <button type="submit" class="btn btn-outline-info custom-btn disabled">등록</button>
+                    <!-- 가짜 submit 버튼 (허니팟) -->
+                    <button type="submit" name="submit_now" style="display:none" tabindex="-1">빠른등록</button>
+                    <!-- 실제 submit 버튼 -->
+                    <button type="submit" name="submit" class="btn btn-outline-info custom-btn disabled">등록</button>
                 </div>
 
                 <div id="turnstile-cf-chl-widget-response" class="inputBox"></div>
-                <input type="text" name="name1"
+                <!-- 허니팟 필드 (봇 감지용) -->
+                <input type="text" id="honeypot"
                        style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0.01;"
                        tabindex="-1"
                        autocomplete="off">
+                <!-- 필드명 검증용 히든 필드 -->
+                <input type="hidden" name="field_token" id="field_token">
         </form>
     </div>
 
@@ -339,6 +345,35 @@
 
 
 <script>
+    // 폼 필드명 랜덤화 (봇 방지)
+    (function() {
+        // 랜덤 문자열 생성
+        function generateRandomString(length) {
+            const chars = 'abcdefghijklmnopqrstuvwxyz';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        // 페이지 로드 시 필드명 랜덤화
+        const nameField = document.getElementById('name');
+        const honeypotField = document.getElementById('honeypot');
+        const tokenField = document.getElementById('field_token');
+
+        // 실제 name 필드에 랜덤 name 할당
+        const realNameFieldName = 'name_' + generateRandomString(8);
+        const honeypotFieldName = 'name_' + generateRandomString(8);
+
+        nameField.setAttribute('name', realNameFieldName);
+        honeypotField.setAttribute('name', honeypotFieldName);
+
+        // 서버에서 검증할 토큰 생성 (실제 필드명 + 허니팟 필드명)
+        const token = realNameFieldName + '|' + honeypotFieldName;
+        tokenField.value = token;
+    })();
+
     window.onloadTurnstileCallback = function () {
         turnstile.render("#turnstile-cf-chl-widget-response", {
             sitekey: "0x4AAAAAAAz5wdt4VsghBRWI",
@@ -346,8 +381,8 @@
             size: "flexible",
             appearance: "interaction-only",
             callback: function (token) {
-                console.log(token + document.querySelector("button[type='submit']").disabled);
-                document.querySelector("button[type='submit']").classList.remove("disabled");
+                console.log(token + document.querySelector("button[name='submit']").disabled);
+                document.querySelector("button[name='submit']").classList.remove("disabled");
             },
         });
     };
