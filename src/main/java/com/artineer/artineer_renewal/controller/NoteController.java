@@ -133,9 +133,9 @@ public class NoteController {
         // 5. 필드명 검증 (name으로 시작하는지 확인)
         boolean isInvalidFieldName = !realNameField.startsWith("name_") || !honeypotField.startsWith("name_");
 
-        log.info("Debug - startTime: {}, currentTime: {}, diff: {}, honeypot: '{}', fakeSubmit: {}, realField: {}, honeypotField: {}",
+        log.info("Debug - startTime: {}, currentTime: {}, diff: {}, honeypot: '{}', fakeSubmit: {}, realField: {}, honeypotField: {}, IPAddr: {}",
                 startTime, currentTime, (startTime != null ? currentTime - startTime : "N/A"),
-                honeypotValue, fakeSubmit, realNameField, honeypotField);
+                honeypotValue, fakeSubmit, realNameField, honeypotField, request.getRemoteAddr());
 
 
         if (isTooFast || isHoneypotFilled || isFakeSubmitClicked || isTurnstileFailed || isInvalidFieldName) {
