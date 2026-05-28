@@ -1,9 +1,12 @@
 package com.artineer.artineer_renewal.config;
 
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -14,13 +17,14 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.http.HttpStatus;
 
+import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 
 
 @ControllerAdvice
 @Slf4j
-public class GlobalExceptionHandler {
+public class GlobalExceptionHandler implements AccessDeniedHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public String handleIllegalArgumentException(IllegalArgumentException ex, Model model, HttpServletRequest request) {
         loggingWarn(request, ex);
@@ -145,7 +149,20 @@ public class GlobalExceptionHandler {
         log.warn("Exception Stack Trace: ", ex);
 
         // 디버깅용
-        ex.printStackTrace();
+//        ex.printStackTrace();
+    }
+
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException, ServletException {
+        loggingError(request, accessDeniedException);
+
+
+        // 타임리프 뷰에 데이터 전달을 위해 request 공간에 값 세팅
+        request.setAttribute("errorCode", 403);
+        request.setAttribute("errorMessage", "접근 권한이 없습니다.");
+
+        // 컨트롤러를 거치지 않고 바로 타임리프 뷰 화면으로 포워딩
+        response.sendRedirect("/access-denied");
     }
 
 //    public AccessDeniedHandler customAccessDeniedHandler() {

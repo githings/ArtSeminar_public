@@ -30,9 +30,11 @@ import java.util.Map;
 @Configuration
 public class SecurityConfig {
     private final CustomUserDetailService customUserDetailService;
+    private final GlobalExceptionHandler globalExceptionHandler;
 
-    public SecurityConfig(CustomUserDetailService customUserDetailService) {
+    public SecurityConfig(CustomUserDetailService customUserDetailService, GlobalExceptionHandler globalExceptionHandler) {
         this.customUserDetailService = customUserDetailService;
+        this.globalExceptionHandler = globalExceptionHandler;
     }
 
     // MD5 방식으로 암호화
@@ -75,6 +77,9 @@ public class SecurityConfig {
                                         "/greeting/**").authenticated()
                                 .requestMatchers("/note/**", "/comments/**").permitAll()
                                 .anyRequest().permitAll()
+                )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedHandler(globalExceptionHandler)
                 )
                 .formLogin(form -> form
                         .loginPage("/user/sign-in")
