@@ -58,7 +58,7 @@ public class SecurityConfig {
                         /* grades, signUp, gallery에 관해서는 user의 권한을 주지 않고 접속이 가능하게 한다. 그 외의 모든 요청은 인증을 필요로 함 */
                         auth.requestMatchers("/",
                                         "/static/**", "/static/assets/**",
-                                        "/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
+                                        "/css/**", "/js/**", "/images/**", "/webjars/**", "/access-denied").permitAll()
                                 .requestMatchers(
                                         "/actuator/**").hasRole("ADMIN")
                                 .requestMatchers(
@@ -94,12 +94,7 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/")
                         .invalidateHttpSession(true) // 세션 무효화
                         .permitAll()
-                ).exceptionHandling(httpSecurityExceptionHandlingConfigurer -> {
-                    httpSecurityExceptionHandlingConfigurer.accessDeniedHandler(
-                            (request, response, accessDeniedException) -> {
-                        throw accessDeniedException;  // DispatcherServlet에게 예외 전달
-                    });
-                })
+                )
                 .addFilterBefore(suspiciousRequestFilter(), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
