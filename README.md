@@ -48,8 +48,8 @@
 | :-- | :-- |
 | 기간 | 2024.07 ~ 2024.12 (학습 7 ~ 8월 · 개발 9 ~ 12월) |
 | 형태 | 아티니어 2024 하반기 웹개발 세미나 — 웹사이트 개편 |
-| 팀원 | @githings · yeon0322 · chacha022 · dhoyaj (4명) |
-| 멘토 | hyeonji0409 님 (아티니어 졸업생) · toranzam (스터디) |
+| 팀원 | [@githings](https://github.com/githings) · [@yeon0322](https://github.com/yeon0322) · [@chacha022](https://github.com/chacha022) · [@dhoyaj](https://github.com/dhoyaj) (4명) |
+| 멘토 | [@hyeonji0409](https://github.com/hyeonji0409) 님 (아티니어 졸업생) · [@toranzam](https://github.com/toranzam) (스터디) |
 
 ### 기술 스택
 
