@@ -71,6 +71,8 @@
 
 아티니어 홈페이지는 공지사항, 시험 족보, 갤러리, 방명록처럼 동아리의 활동 기록이 쌓여 있는 공간이지만, 오래된 PHP 사이트라 여러 한계가 있었습니다.
 
+> 개편 전 원본 PHP 사이트의 코드는 [seongjunkim/Artineer](https://github.com/seongjunkim/Artineer) 저장소에 있습니다.
+
 - **PHP 기반의 오래된 구조** — 오래전에 만들어진 PHP 사이트를 동아리원들이 배우고 있는 Java · Spring 스택으로 옮겨, 앞으로도 직접 관리하고 발전시킬 수 있게 하고 싶었습니다.
 - **부족한 회원 기능** — 사이트 안에서 회원 탈퇴를 할 수 없었고, 아이디 · 비밀번호 찾기 기능도 없었습니다.
 - **악성 봇 유입** — 사이트에 악성 봇이 유입된다는 의견이 있었습니다.
@@ -95,7 +97,7 @@
 | 2024.07.08 ~ | **스프링 학습 시작** — 월 · 수 · 금 학습 노트 작성 | [팀원별 학습 노트](#5-5-팀원별-학습-노트) |
 | 2024.07.20 ~ | 매주 토 · 일 13:00 ~ 16:00, **스프링 실습 실시간 강의** | [Artineer-Study](https://www.notion.so/Artineer-Study-06fe665f3fe04a09a2233b45bd29cf77) |
 
-세미나를 진행하던 중 **"계획성이 부족하다"** 는 피드백을 받았고, 이를 계기로 **hyeonji0409 강사님**의 도움을 받아 주차별 목표와 진행 상태를 한눈에 볼 수 있는 **17주 일정표**를 만들었습니다.
+세미나를 진행하던 중 **"계획성이 부족하다"** 는 피드백을 받았고, 이를 계기로 **[@hyeonji0409](https://github.com/hyeonji0409) 강사님**의 도움을 받아 주차별 목표와 진행 상태를 한눈에 볼 수 있는 **17주 일정표**를 만들었습니다.
 이후 주차별 진행 상황을 이 일정표로 팀 내에 공유하기로 했습니다.
 
 <p align="center"><img src="docs/images/plan-17weeks.jpg" alt="Notion으로 관리한 17주 세미나 일정표" width="760"><br><sub>Notion으로 관리한 주차별 일정표 (8월 말 기준)</sub></p>
@@ -263,7 +265,7 @@ public class SecurityConfig {
 </table>
 
 > 내용도 많고 복잡해서 추가 학습이 필요해 보인다. 다만 잘 만들어진 프레임워크라서, 기본적인 사용법만 익혀도 기본적인 적용에는 무리가 없을 것이다.
-> — **githings**, 3차 중간보고서 중
+> — **[@githings](https://github.com/githings)**, 3차 중간보고서 중
 
 ### 5-4. 실습 과제 — 각자 만든 Gallery 사이트
 
@@ -271,12 +273,12 @@ public class SecurityConfig {
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/study-gallery-baek.jpg" alt="githings의 Gallery 사이트" width="400"><br><sub><b>githings</b> — 작성자 이름 비교로 게시글 권한 판단, JPG 업로드 후 서버에서 이미지를 직렬화해 전송</sub></td>
-    <td align="center"><img src="docs/images/study-gallery-jang.jpg" alt="yeon0322의 Gallery 사이트" width="400"><br><sub><b>yeon0322</b> — Thymeleaf로 홈 · 글쓰기 · 상세 · 수정 페이지 구성</sub></td>
+    <td align="center"><img src="docs/images/study-gallery-githings.jpg" alt="githings의 Gallery 사이트" width="400"><br><sub><b><a href="https://github.com/githings">@githings</a></b> — 작성자 이름 비교로 게시글 권한 판단, JPG 업로드 후 서버에서 이미지를 직렬화해 전송</sub></td>
+    <td align="center"><img src="docs/images/study-gallery-dhoyaj.jpg" alt="dhoyaj의 Gallery 사이트" width="400"><br><sub><b><a href="https://github.com/dhoyaj">@dhoyaj</a></b> — Thymeleaf로 홈 · 글쓰기 · 상세 · 수정 페이지 구성</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/study-gallery-cho.png" alt="yeon0322의 Gallery 사이트" width="400"><br><sub><b>yeon0322</b> — 회원가입 · 로그인, 게시글 등록 · 상세 · 수정 · 삭제</sub></td>
-    <td align="center"><img src="docs/images/study-gallery-cha-list.png" alt="chacha022의 Gallery 사이트" width="400"><br><sub><b>chacha022</b> — 로그인한 사용자만 작성 가능, 첨부 이미지 업로드</sub></td>
+    <td align="center"><img src="docs/images/study-gallery-yeon0322.png" alt="yeon0322의 Gallery 사이트" width="400"><br><sub><b><a href="https://github.com/yeon0322">@yeon0322</a></b> — 회원가입 · 로그인, 게시글 등록 · 상세 · 수정 · 삭제</sub></td>
+    <td align="center"><img src="docs/images/study-gallery-chacha022.png" alt="chacha022의 Gallery 사이트" width="400"><br><sub><b><a href="https://github.com/chacha022">@chacha022</a></b> — 로그인한 사용자만 작성 가능, 첨부 이미지 업로드</sub></td>
   </tr>
 </table>
 
@@ -284,18 +286,18 @@ public class SecurityConfig {
 
 | 팀원 | 스프링 프레임워크 학습 노트 |
 | :-: | :-- |
-| githings | [Notion 바로가기](https://absorbing-pajama-ecd.notion.site/JAVA-2c588cc0b6e348319ccf04b713fa2795) |
-| yeon0322 | [Notion 바로가기](https://ninth-agenda-b23.notion.site/f06ad050f91742f18e2153b36971910d?pvs=4) |
-| yeon0322 | [Notion 바로가기](https://harmless-mantis-2e3.notion.site/a3b9ccf9a252477ab6ce91bce9def73f?pvs=4) |
-| chacha022 | [Notion 바로가기](https://auspicious-veil-195.notion.site/66a600673bb3474c98aa64495284da35?pvs=4) |
+| [@githings](https://github.com/githings) | [Notion 바로가기](https://absorbing-pajama-ecd.notion.site/JAVA-2c588cc0b6e348319ccf04b713fa2795) |
+| [@yeon0322](https://github.com/yeon0322) | [Notion 바로가기](https://ninth-agenda-b23.notion.site/f06ad050f91742f18e2153b36971910d?pvs=4) |
+| [@dhoyaj](https://github.com/dhoyaj) | [Notion 바로가기](https://harmless-mantis-2e3.notion.site/a3b9ccf9a252477ab6ce91bce9def73f?pvs=4) |
+| [@chacha022](https://github.com/chacha022) | [Notion 바로가기](https://auspicious-veil-195.notion.site/66a600673bb3474c98aa64495284da35?pvs=4) |
 
 ### 5-6. 학습하며 느낀 점
 
 > 세미나를 통해 단기간에 많은 내용을 공부하다 보니 기초적인 부분에서 부족함을 느꼈다. 특히 HTML, CSS, JS에 대한 추가 학습이 필요하다는 것을 깨달았다. 세미나에서 스프링을 배우고, 스터디로 React를 공부하면서 웹 개발에 대한 흥미가 더욱 커졌다.
-> — **yeon0322**
+> — **[@dhoyaj](https://github.com/dhoyaj)**
 
 > 아직 배울 부분이 많지만 여름방학 동안 재미있게 배웠다. 연습용 사이트를 만들어 보면서 따로 구현하고 싶은 기능이 생겨 스스로 공부해 보게 되었다.
-> — **yeon0322**
+> — **[@yeon0322](https://github.com/yeon0322)**
 
 <br>
 
@@ -309,10 +311,10 @@ public class SecurityConfig {
 
 | 이름 | 담당 |
 | :-: | :-- |
-| **githings** | 회원가입 · 계정 찾기, 관리자 페이지(회원 · 일정 · 배너 관리), 캘린더 기능 |
-| **yeon0322** | 메인 페이지, ABOUT 페이지 |
-| **chacha022** | 게시판(공지사항 · 족보 · 프로젝트 등), 갤러리, 방명록 및 기타 페이지 |
-| **yeon0322** | 마이페이지, 작성한 글 · 댓글 관리 |
+| **[@githings](https://github.com/githings)** | 회원가입 · 계정 찾기, 관리자 페이지(회원 · 일정 · 배너 관리), 캘린더 기능 |
+| **[@yeon0322](https://github.com/yeon0322)** | 메인 페이지, ABOUT 페이지 |
+| **[@chacha022](https://github.com/chacha022)** | 게시판(공지사항 · 족보 · 프로젝트 등), 갤러리, 방명록 및 기타 페이지 |
+| **[@dhoyaj](https://github.com/dhoyaj)** | 마이페이지, 작성한 글 · 댓글 관리 |
 
 ### 6-2. 협업 환경 구성
 
@@ -353,7 +355,7 @@ public class SecurityConfig {
 
 기존 사이트의 메뉴 구성(**ABOUT · NOTICE · ACTIVITY · DATA**)은 그대로 유지하면서, 페이지마다 기능을 보강했습니다.
 
-### 7-1. 메인 페이지 · yeon0322
+### 7-1. 메인 페이지 · @yeon0322
 
 <p align="center"><img src="docs/images/main-page.png" alt="메인 페이지" width="760"></p>
 
@@ -368,14 +370,14 @@ public class SecurityConfig {
   </tr>
 </table>
 
-### 7-2. ABOUT 페이지 · yeon0322
+### 7-2. ABOUT 페이지 · @yeon0322
 
 <p align="center"><img src="docs/images/about-page.png" alt="ABOUT 페이지" width="760"></p>
 
 - 기존 사이트에 없던 **동아리 소개 페이지**를 새로 만들었습니다.
 - **인사말** 탭에는 동아리 소개와 사진을, **학습 / 행사** 탭에는 분야별 스터디 · 세미나 / 프로젝트 · 자체 강의 소개를 담았습니다.
 
-### 7-3. 회원가입 · githings
+### 7-3. 회원가입 · @githings
 
 <p align="center"><img src="docs/images/signup.png" alt="회원가입 화면" width="760"></p>
 
@@ -384,14 +386,14 @@ public class SecurityConfig {
 - 눈 아이콘으로 입력한 비밀번호를 확인할 수 있습니다.
 - 악성 봇이 유입된다는 의견에 따라 CAPTCHA의 일종인 **Cloudflare Turnstile**을 적용해 봇 유입을 막았습니다.
 
-### 7-4. 계정 찾기 · githings
+### 7-4. 계정 찾기 · @githings
 
 <p align="center"><img src="docs/images/find-account.png" alt="계정 찾기 화면" width="760"></p>
 
 - 기존 사이트에 없던 **아이디 찾기 · 비밀번호 찾기**를 추가했습니다.
 - 가입할 때 등록한 이메일로 인증번호를 보내고, 인증번호가 확인되면 계정을 찾을 수 있습니다.
 
-### 7-5. 관리자 페이지 · githings
+### 7-5. 관리자 페이지 · @githings
 
 <p align="center"><img src="docs/images/admin-page.png" alt="관리자 페이지 - 회원 관리와 회원 정보 수정" width="760"><br><sub>※ 테스트 계정의 연락처 · 주소 정보는 흐림 처리했습니다.</sub></p>
 
@@ -406,7 +408,7 @@ public class SecurityConfig {
 - 기존 PHP 사이트의 DB 스키마를 ERD로 정리한 뒤 전체 구조는 그대로 이어받았습니다.
 - 크게 바꾸지 않고 `zipcode` · `road_address` · `detail_address` · `deleted_at` 등 **회원(member) 필드를 보강**하고, **일정(`calendar_event`) · 배너(`popup`) 테이블**을 추가했습니다.
 
-### 7-7. 마이페이지 · yeon0322
+### 7-7. 마이페이지 · @dhoyaj
 
 <p align="center"><img src="docs/images/mypage-design.png" alt="마이페이지 디자인 시안" width="760"><br><sub>마이페이지 디자인 시안 — 회원 정보 / 작성한 글 · 댓글</sub></p>
 
@@ -424,7 +426,7 @@ public class SecurityConfig {
   </tr>
 </table>
 
-### 7-8. 게시판 · chacha022
+### 7-8. 게시판 · @chacha022
 
 <table>
   <tr>
@@ -442,7 +444,7 @@ public class SecurityConfig {
 - **세부 글** — 첨부 파일을 드롭다운으로 내려받을 수 있고, 댓글 영역의 CSS를 다듬었습니다.
 - **글 수정** — 에디터로 본문 중간에 사진을 넣을 수 있고, 등록된 첨부 파일은 모달로 확인하고 삭제할 수 있습니다.
 
-### 7-9. 방명록 · chacha022
+### 7-9. 방명록 · @chacha022
 
 <table>
   <tr>
@@ -469,10 +471,10 @@ public class SecurityConfig {
 
 | 파트 | 어려웠던 점 |
 | :-- | :-- |
-| **메인 · ABOUT**<br>(yeon0322) | 템플릿과 기존 코드의 구조를 이해하는 데 시간이 걸림 · 페이지 디자인 자체의 어려움 · 기존에 없던 ABOUT 페이지의 소개 문구를 새로 정리해야 했음 |
-| **회원가입 · 관리자**<br>(githings) | 메서드 이름 쿼리의 논리 연산 우선순위 · ORM으로 복잡한 쿼리를 작성하는 방법 · 검색 데이터를 페이지 이동 간에 어떻게 유지할지 · 화면 크기별 CSS 처리와 중복 코드 |
-| **마이페이지**<br>(yeon0322) | 기존 사이트를 하나하나 분석하는 데 많은 시간과 노력이 듦 · 헤더를 삽입하는 과정에서 CSS가 충돌해 전체 CSS를 수정 · CSS 관련 오류가 가장 해결하기 어려웠음 |
-| **게시판 · 갤러리**<br>(chacha022) | 코드 간의 연결 관계를 정확히 이해해야 했음 · 관련 지식을 배우면서 동시에 만들다 보니 오류가 많았고 제작에 오랜 시간이 걸림 |
+| **메인 · ABOUT**<br>([@yeon0322](https://github.com/yeon0322)) | 템플릿과 기존 코드의 구조를 이해하는 데 시간이 걸림 · 페이지 디자인 자체의 어려움 · 기존에 없던 ABOUT 페이지의 소개 문구를 새로 정리해야 했음 |
+| **회원가입 · 관리자**<br>([@githings](https://github.com/githings)) | 메서드 이름 쿼리의 논리 연산 우선순위 · ORM으로 복잡한 쿼리를 작성하는 방법 · 검색 데이터를 페이지 이동 간에 어떻게 유지할지 · 화면 크기별 CSS 처리와 중복 코드 |
+| **마이페이지**<br>([@dhoyaj](https://github.com/dhoyaj)) | 기존 사이트를 하나하나 분석하는 데 많은 시간과 노력이 듦 · 헤더를 삽입하는 과정에서 CSS가 충돌해 전체 CSS를 수정 · CSS 관련 오류가 가장 해결하기 어려웠음 |
+| **게시판 · 갤러리**<br>([@chacha022](https://github.com/chacha022)) | 코드 간의 연결 관계를 정확히 이해해야 했음 · 관련 지식을 배우면서 동시에 만들다 보니 오류가 많았고 제작에 오랜 시간이 걸림 |
 
 #### 🔍 메서드 이름 쿼리의 AND / OR 우선순위
 
@@ -530,9 +532,9 @@ List<Member> findByNameContainingOrUserIdContainingAndGender(String name, String
 
 ## 10. 감사의 말
 
-여름방학 스프링 강의부터 세미나 일정 수립, 그리고 12월 최종 발표까지 저희 팀을 이끌어 주신 아티니어 졸업생 hyeonji0409 님과 스터디장으로서 든든한 버팀목이 되어주신 toranzam 님께 진심으로 감사드립니다.
+여름방학 스프링 강의부터 세미나 일정 수립, 그리고 12월 최종 발표까지 저희 팀을 이끌어 주신 아티니어 졸업생 [@hyeonji0409](https://github.com/hyeonji0409) 님과, 스터디를 이끌며 든든한 버팀목이 되어 주신 [@toranzam](https://github.com/toranzam) 님께 진심으로 감사드립니다.
 <br>
-주차별 계획을 세우고 개편 작업을 끝까지 완주할 수 있었던 것은 두 분의 멘토링과 이끌어주신 덕분입니다.
+주차별 계획을 세우고 개편 작업을 끝까지 완주할 수 있었던 것은 두 분이 이끌어 주신 덕분입니다.
 
 중간 보고마다 귀한 피드백을 주신 아티니어 운영진과 동아리원 여러분께도 감사드립니다.
 
@@ -542,6 +544,6 @@ List<Member> findByNameContainingOrUserIdContainingAndGender(String name, String
 
 **ARTINEER** · Artist + Engineer
 
-<sub>2024 하반기 아티니어 웹개발 세미나 — githings · yeon0322 · chacha022 · yeon0322</sub>
+<sub>2024 하반기 아티니어 웹개발 세미나 — [@githings](https://github.com/githings) · [@yeon0322](https://github.com/yeon0322) · [@chacha022](https://github.com/chacha022) · [@dhoyaj](https://github.com/dhoyaj)</sub>
 
 </div>
