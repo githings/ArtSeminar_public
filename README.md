@@ -1,3 +1,9 @@
+> [!WARNING]
+> **이 레포는 클론해 온 사본입니다.** 원본은 개발 레포 접근 권한이 필요하거나 실제 배포 중인 레포라서, 개인 레포로 복사해 왔습니다.
+> 이에 따라 **PR·이슈 번호, 정적 파일, 문서 내 레퍼런스(링크·이슈/PR 참조 등)가 원본과 맞지 않을 수 있으니 유의해 주세요.**
+> 
+> 민감 정보가 담긴 설정 파일(`application*.properties`)은 보안을 위해 전체 커밋 히스토리에서 제외했습니다.
+
 <div align="center">
 
 <img src="docs/images/banner.png" alt="ARTINEER - 아티니어 Spring 사이트 개편" width="820">
